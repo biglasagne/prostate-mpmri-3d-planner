@@ -1,0 +1,528 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "picai_11465_1001489",
+  "prostate": {
+    "total_volume_cc": 57.44,
+    "pz_volume_cc": 21.21,
+    "tz_volume_cc": 26.28,
+    "cz_volume_cc": 1.9,
+    "afms_volume_cc": 5.69,
+    "tz_to_pz_ratio": 1.24,
+    "dimensions_mm": {
+      "rl": 57.6,
+      "si": 51.2,
+      "ap": 40.8
+    },
+    "psa_density_ng_ml_cc": 0.111
+  },
+  "lesions": [
+    {
+      "structure_id": "index_lesion",
+      "label": "Index Tumor (RP GS 3+4 / ISUP 2)",
+      "location": "Right posterolateral PZ, midgland (7:30-9:00 o'clock)",
+      "volume_cc": 1.102,
+      "max_diameter_mm": 23.5,
+      "centroid_mm": [
+        -22.64,
+        -4.26,
+        1.45
+      ],
+      "pirads_score": null,
+      "gleason_grade": "3+4 (ISUP 2)",
+      "capsule_contact_length_mm": 20.3,
+      "ece_risk_level": "high"
+    }
+  ],
+  "surgical_anatomy": {
+    "membranous_urethral_length_mm": 14.7,
+    "apex_to_pubis_mm": 20.0,
+    "pelvic_dimensions_mm": {
+      "pubic_arch_angle_deg": 71.1,
+      "interischial_spinous_mm": null,
+      "true_conjugate_mm": null,
+      "retropubic_depth_mm": 10.1,
+      "notes": "Null fields lie outside canonical native MRI FOV."
+    }
+  },
+  "margin_distances": [
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "prostatic_capsule",
+      "to_label": "Prostatic Capsule",
+      "min_distance_mm": 0.0,
+      "point_from_mm": [
+        -22.0,
+        -8.4,
+        3.6
+      ],
+      "point_to_mm": [
+        -22.0,
+        -8.4,
+        3.6
+      ],
+      "risk_tier": "critical",
+      "note": "Right lateral capsule abutment; elevated pT3a/ECE risk \u2014 consider wider right extrafascial dissection."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "nvb_left",
+      "to_label": "Neurovascular Bundle (Left)",
+      "min_distance_mm": 29.74,
+      "point_from_mm": [
+        -16.4,
+        -8.4,
+        -1.2
+      ],
+      "point_to_mm": [
+        8.48,
+        -20.4,
+        -12.23
+      ],
+      "risk_tier": "safe",
+      "note": "Contralateral left NVB well clear \u2014 favorable for full left intrafascial nerve sparing."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "nvb_right",
+      "to_label": "Neurovascular Bundle (Right)",
+      "min_distance_mm": 3.95,
+      "point_from_mm": [
+        -26.8,
+        -1.2,
+        -6.8
+      ],
+      "point_to_mm": [
+        -27.77,
+        -1.61,
+        -10.61
+      ],
+      "risk_tier": "caution",
+      "note": "CRITICAL proximity to right posterolateral lesion; balance athermal partial vs non-nerve-sparing margin."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "membranous_urethra",
+      "to_label": "Membranous Urethra (Apex)",
+      "min_distance_mm": 20.49,
+      "point_from_mm": [
+        -14.0,
+        -6.8,
+        3.6
+      ],
+      "point_to_mm": [
+        -1.2,
+        -22.8,
+        3.6
+      ],
+      "risk_tier": "safe",
+      "note": "Good clearance from apical urethral transection plane."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "bladder_neck",
+      "to_label": "Bladder Neck",
+      "min_distance_mm": 15.39,
+      "point_from_mm": [
+        -10.0,
+        -2.0,
+        8.4
+      ],
+      "point_to_mm": [
+        -2.8,
+        11.6,
+        8.4
+      ],
+      "risk_tier": "safe",
+      "note": "Adequate clearance supporting bladder neck preservation."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "seminal_vesicle_left",
+      "to_label": "Seminal Vesicle (Left)",
+      "min_distance_mm": 31.66,
+      "point_from_mm": [
+        -10.0,
+        -2.0,
+        6.8
+      ],
+      "point_to_mm": [
+        8.4,
+        21.2,
+        -4.4
+      ],
+      "risk_tier": "safe",
+      "note": "Clear contralateral SV margin."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "seminal_vesicle_right",
+      "to_label": "Seminal Vesicle (Right)",
+      "min_distance_mm": 12.65,
+      "point_from_mm": [
+        -27.6,
+        1.2,
+        -5.2
+      ],
+      "point_to_mm": [
+        -31.6,
+        13.2,
+        -5.2
+      ],
+      "risk_tier": "safe",
+      "note": "Right midgland lesion sits inferior to right SV base; low MRI SVI concern."
+    },
+    {
+      "from_structure_id": "index_lesion",
+      "to_structure_id": "rectal_wall",
+      "to_label": "Rectal Wall",
+      "min_distance_mm": 13.76,
+      "point_from_mm": [
+        -20.4,
+        0.4,
+        -6.8
+      ],
+      "point_to_mm": [
+        -15.6,
+        2.0,
+        -19.6
+      ],
+      "risk_tier": "safe",
+      "note": "Clear posterior rectal margin behind Denonvilliers' fascia."
+    }
+  ],
+  "mesh_fidelity": {
+    "method": "symmetric_surface_distance_to_mri_mask",
+    "overall_mean_deviation_mm": 0.447,
+    "overall_max_deviation_mm": 4.08,
+    "per_structure": [
+      {
+        "mean_deviation_mm": 0.395,
+        "p95_deviation_mm": 0.646,
+        "max_deviation_mm": 2.252,
+        "vertex_count": 9516,
+        "watertight": true,
+        "structure_id": "pz_left"
+      },
+      {
+        "mean_deviation_mm": 0.399,
+        "p95_deviation_mm": 0.689,
+        "max_deviation_mm": 2.397,
+        "vertex_count": 9446,
+        "watertight": true,
+        "structure_id": "pz_right"
+      },
+      {
+        "mean_deviation_mm": 0.397,
+        "p95_deviation_mm": 0.689,
+        "max_deviation_mm": 1.155,
+        "vertex_count": 9324,
+        "watertight": true,
+        "structure_id": "tz_left"
+      },
+      {
+        "mean_deviation_mm": 0.394,
+        "p95_deviation_mm": 0.683,
+        "max_deviation_mm": 1.215,
+        "vertex_count": 8888,
+        "watertight": true,
+        "structure_id": "tz_right"
+      },
+      {
+        "mean_deviation_mm": 0.335,
+        "p95_deviation_mm": 0.532,
+        "max_deviation_mm": 0.707,
+        "vertex_count": 1262,
+        "watertight": true,
+        "structure_id": "cz_left"
+      },
+      {
+        "mean_deviation_mm": 0.335,
+        "p95_deviation_mm": 0.532,
+        "max_deviation_mm": 0.629,
+        "vertex_count": 1262,
+        "watertight": true,
+        "structure_id": "cz_right"
+      },
+      {
+        "mean_deviation_mm": 0.377,
+        "p95_deviation_mm": 0.627,
+        "max_deviation_mm": 0.805,
+        "vertex_count": 7854,
+        "watertight": true,
+        "structure_id": "afms"
+      },
+      {
+        "mean_deviation_mm": 0.375,
+        "p95_deviation_mm": 0.433,
+        "max_deviation_mm": 0.47,
+        "vertex_count": 1512,
+        "watertight": true,
+        "structure_id": "prostatic_urethra"
+      },
+      {
+        "mean_deviation_mm": 0.362,
+        "p95_deviation_mm": 0.43,
+        "max_deviation_mm": 0.43,
+        "vertex_count": 142,
+        "watertight": true,
+        "structure_id": "verumontanum"
+      },
+      {
+        "mean_deviation_mm": 0.385,
+        "p95_deviation_mm": 0.442,
+        "max_deviation_mm": 0.511,
+        "vertex_count": 1778,
+        "watertight": true,
+        "structure_id": "index_lesion"
+      },
+      {
+        "mean_deviation_mm": 0.764,
+        "p95_deviation_mm": 1.2,
+        "max_deviation_mm": 2.402,
+        "vertex_count": 37527,
+        "watertight": true,
+        "structure_id": "bladder_wall"
+      },
+      {
+        "mean_deviation_mm": 0.548,
+        "p95_deviation_mm": 0.896,
+        "max_deviation_mm": 1.999,
+        "vertex_count": 17641,
+        "watertight": true,
+        "structure_id": "bladder_lumen"
+      },
+      {
+        "mean_deviation_mm": 0.395,
+        "p95_deviation_mm": 0.464,
+        "max_deviation_mm": 0.555,
+        "vertex_count": 1690,
+        "watertight": true,
+        "structure_id": "bladder_neck"
+      },
+      {
+        "mean_deviation_mm": 0.375,
+        "p95_deviation_mm": 0.676,
+        "max_deviation_mm": 1.035,
+        "vertex_count": 5156,
+        "watertight": true,
+        "structure_id": "seminal_vesicle_left"
+      },
+      {
+        "mean_deviation_mm": 0.368,
+        "p95_deviation_mm": 0.65,
+        "max_deviation_mm": 1.132,
+        "vertex_count": 4534,
+        "watertight": true,
+        "structure_id": "seminal_vesicle_right"
+      },
+      {
+        "mean_deviation_mm": 0.377,
+        "p95_deviation_mm": 0.431,
+        "max_deviation_mm": 0.464,
+        "vertex_count": 1930,
+        "watertight": true,
+        "structure_id": "vas_deferens_left"
+      },
+      {
+        "mean_deviation_mm": 0.377,
+        "p95_deviation_mm": 0.431,
+        "max_deviation_mm": 0.464,
+        "vertex_count": 1932,
+        "watertight": true,
+        "structure_id": "vas_deferens_right"
+      },
+      {
+        "mean_deviation_mm": 0.38,
+        "p95_deviation_mm": 0.431,
+        "max_deviation_mm": 0.466,
+        "vertex_count": 596,
+        "watertight": true,
+        "structure_id": "membranous_urethra"
+      },
+      {
+        "mean_deviation_mm": 0.39,
+        "p95_deviation_mm": 0.434,
+        "max_deviation_mm": 0.473,
+        "vertex_count": 1766,
+        "watertight": true,
+        "structure_id": "external_urethral_sphincter"
+      },
+      {
+        "mean_deviation_mm": 0.362,
+        "p95_deviation_mm": 0.597,
+        "max_deviation_mm": 0.763,
+        "vertex_count": 3894,
+        "watertight": true,
+        "structure_id": "bulbar_urethra"
+      },
+      {
+        "mean_deviation_mm": 0.355,
+        "p95_deviation_mm": 0.595,
+        "max_deviation_mm": 0.803,
+        "vertex_count": 5042,
+        "watertight": true,
+        "structure_id": "corpus_cavernosum_left"
+      },
+      {
+        "mean_deviation_mm": 0.357,
+        "p95_deviation_mm": 0.605,
+        "max_deviation_mm": 0.999,
+        "vertex_count": 4936,
+        "watertight": true,
+        "structure_id": "corpus_cavernosum_right"
+      },
+      {
+        "mean_deviation_mm": 0.381,
+        "p95_deviation_mm": 0.439,
+        "max_deviation_mm": 0.511,
+        "vertex_count": 1898,
+        "watertight": true,
+        "structure_id": "dvc"
+      },
+      {
+        "mean_deviation_mm": 0.354,
+        "p95_deviation_mm": 0.611,
+        "max_deviation_mm": 0.802,
+        "vertex_count": 4912,
+        "watertight": true,
+        "structure_id": "iliac_artery_left"
+      },
+      {
+        "mean_deviation_mm": 0.351,
+        "p95_deviation_mm": 0.622,
+        "max_deviation_mm": 0.803,
+        "vertex_count": 4778,
+        "watertight": true,
+        "structure_id": "iliac_artery_right"
+      },
+      {
+        "mean_deviation_mm": 0.365,
+        "p95_deviation_mm": 0.649,
+        "max_deviation_mm": 0.804,
+        "vertex_count": 7138,
+        "watertight": true,
+        "structure_id": "iliac_vein_left"
+      },
+      {
+        "mean_deviation_mm": 0.364,
+        "p95_deviation_mm": 0.64,
+        "max_deviation_mm": 0.892,
+        "vertex_count": 7092,
+        "watertight": true,
+        "structure_id": "iliac_vein_right"
+      },
+      {
+        "mean_deviation_mm": 0.867,
+        "p95_deviation_mm": 1.62,
+        "max_deviation_mm": 2.892,
+        "vertex_count": 45268,
+        "watertight": true,
+        "structure_id": "rectal_wall"
+      },
+      {
+        "mean_deviation_mm": 0.578,
+        "p95_deviation_mm": 0.897,
+        "max_deviation_mm": 1.649,
+        "vertex_count": 19764,
+        "watertight": true,
+        "structure_id": "rectal_lumen"
+      },
+      {
+        "mean_deviation_mm": 0.382,
+        "p95_deviation_mm": 0.545,
+        "max_deviation_mm": 0.896,
+        "vertex_count": 8366,
+        "watertight": true,
+        "structure_id": "anal_canal"
+      },
+      {
+        "mean_deviation_mm": 0.408,
+        "p95_deviation_mm": 0.823,
+        "max_deviation_mm": 1.455,
+        "vertex_count": 11590,
+        "watertight": true,
+        "structure_id": "levator_ani_left"
+      },
+      {
+        "mean_deviation_mm": 0.395,
+        "p95_deviation_mm": 0.808,
+        "max_deviation_mm": 2.966,
+        "vertex_count": 10930,
+        "watertight": true,
+        "structure_id": "levator_ani_right"
+      },
+      {
+        "mean_deviation_mm": 0.592,
+        "p95_deviation_mm": 0.941,
+        "max_deviation_mm": 2.595,
+        "vertex_count": 20929,
+        "watertight": true,
+        "structure_id": "obturator_internus_left"
+      },
+      {
+        "mean_deviation_mm": 0.585,
+        "p95_deviation_mm": 0.94,
+        "max_deviation_mm": 4.08,
+        "vertex_count": 20568,
+        "watertight": true,
+        "structure_id": "obturator_internus_right"
+      },
+      {
+        "mean_deviation_mm": 0.356,
+        "p95_deviation_mm": 0.615,
+        "max_deviation_mm": 1.02,
+        "vertex_count": 6746,
+        "watertight": true,
+        "structure_id": "rectus_abdominis"
+      },
+      {
+        "mean_deviation_mm": 0.335,
+        "p95_deviation_mm": 0.602,
+        "max_deviation_mm": 0.741,
+        "vertex_count": 2100,
+        "watertight": true,
+        "structure_id": "pubic_symphysis"
+      },
+      {
+        "mean_deviation_mm": 0.5,
+        "p95_deviation_mm": 0.892,
+        "max_deviation_mm": 1.649,
+        "vertex_count": 16206,
+        "watertight": true,
+        "structure_id": "pubic_bone_left"
+      },
+      {
+        "mean_deviation_mm": 0.512,
+        "p95_deviation_mm": 0.894,
+        "max_deviation_mm": 1.399,
+        "vertex_count": 16858,
+        "watertight": true,
+        "structure_id": "pubic_bone_right"
+      },
+      {
+        "mean_deviation_mm": 0.9,
+        "p95_deviation_mm": 1.643,
+        "max_deviation_mm": 2.782,
+        "vertex_count": 51332,
+        "watertight": true,
+        "structure_id": "hip_bone_left"
+      },
+      {
+        "mean_deviation_mm": 0.904,
+        "p95_deviation_mm": 1.648,
+        "max_deviation_mm": 2.683,
+        "vertex_count": 51428,
+        "watertight": true,
+        "structure_id": "hip_bone_right"
+      },
+      {
+        "mean_deviation_mm": 0.382,
+        "p95_deviation_mm": 0.83,
+        "max_deviation_mm": 1.41,
+        "vertex_count": 10210,
+        "watertight": true,
+        "structure_id": "sacrum_coccyx"
+      }
+    ]
+  }
+}
