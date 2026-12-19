@@ -11,6 +11,14 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 
 ![Real da Vinci RARP vs 3D MRI Reconstruction](posters/davinci_vs_3d_comparison.jpg)
 
+
+### Direct Shareable Surgical Views
+- [Case 01 — Right NS Interfascial Release (`NVB-R` Heatmap)](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11465_1001489&wf=case01_asymmetric_ns&step=3&layout=3d&scope=1&map=nvb_right)
+- [Case 01 — Step 10 Post-Resection Rocco & Running VUA](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11465_1001489&wf=standard_anterior_rarp&step=10&layout=3d&scope=1)
+- [Case 01 — Retzius-Sparing (`30°-up` AP-Flipped)](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11465_1001489&wf=retzius_sparing_rarp&step=2&layout=3d&scope=1)
+- [Case 01 — `Firefly ICG` ePLND Corridor & Benign Nodes](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11465_1001489&wf=case01_asymmetric_ns&step=5&layout=3d&scope=1&icg=1)
+- [Case 02 — Anterior GS 4+5 & En-Bloc DVC Excision (`DVC` Heatmap)](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11194_1001217&wf=case02_median_lobe_anterior_tumor&step=2&layout=3d&scope=1&map=dvc)
+
 ## High-Resolution Cycles Showcase (`1920×1080`)
 
 | Case 01 — Right Posterolateral PZ (`RP GS 3+4`, `57.4 cc`) | Case 02 — Anterior TZ/AFMS & Large BPH (`GS 4+5`, `103.6 cc`) |
@@ -31,7 +39,7 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 | **Nerve-Sparing & Approach** | **L: Intrafascial · R: Interfascial (partial) · Anterior: Hood-sparing** · *Retzius-sparing candidate* | **L/R: Intrafascial · Anterior/DVC: Wide en-bloc excision** · *Retzius-sparing contraindicated anteriorly* |
 | **Lymph Nodes / FOV** | **4 benign sub-cm (`<8 mm`) ext. iliac / obturator nodes** (`3 L / 1 R`); no lymphadenopathy | No enlarged pelvic lymphadenopathy within `192×192 mm` FOV |
 
-## V5.7 Intraoperative & Surgical-Planning Features
+## V5.8 Intraoperative & Surgical-Planning Features
 
 - **4 Video-Calibrated RARP Workflows (`26` Steps)** calibrated directly against CC-BY 4.0 da Vinci console video/photos (`PMC6071518`, `PMC10954873`, `PMC10958886`, `PMC10931727`, `PMC11628903`, `PMC10776665`):
   1. `Standard Anterior Transperitoneal RARP` (10 steps, incl. post-resection Step 10 Rocco + Van Velthoven VUA!)
@@ -44,8 +52,12 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 - **Live Capsule Margin Heatmap**: Nearest-vertex distance coloring onto `prostatic_capsule` (`Tumor`, `NVB-L`, `NVB-R`, `DVC` channels; `0–1` red / `1–3` orange / `3–5` yellow / `5–12+` teal mm).
 - **Live Surgical Margin Probe**: `1.16 mm` glowing pinpoint reticle reporting instant mm distance to Tumor, NVB-L/R, DVC, Rectum, Bladder Neck, and UO-L/R.
 - **Fellowship Deep Plan & Sparkline**: Tri-Level Incremental NS Plan (`Base / Midgland / Apex`), True 3D vs Ellipsoid Volumetry, PI-RADS v2.1 Sector Clock-Face SVG, and clickable **Apex→Base Safety Profile** sparkline (scrubs 2D/3D MRI directly to `Y`!).
-- **91 Named Anatomical & Planning Structures per Case**: Baked `1024px` branching-capillary wet-tissue PBR GLBs (`20.06 MB` & `18.53 MB`, solid-organ mean MRI deviation `0.044–0.046 mm`, **0 voxel collisions** across all 22 audited guides/nerves/ureters/arcs, cream-latex Foley + SDF-inscribed balloon, purple bossed Hem-o-lok clips, teal `3-0 V-Loc` Rocco & VUA sutures!).
-- **Synchronized Tri-Planar MPR (`T2-FUSED`, `T2-AX`, `T2-SAG`, `T2-COR`, `ADC`, `HBV`)**: `.bin.gz` streaming compression, `W/L`, `2× Zoom`, mask overlay + exact 3D mesh-to-plane intersection contours, PNG Snapshot & Printable HTML Case Summary export, responsive mobile `390×844` layout.
+- **91 Named Anatomical & Planning Structures per Case**: Baked `1024px` branching-capillary wet-tissue PBR GLBs (`20.06 MB` & `18.53 MB`, GLB-to-raw-mesh solid-organ deviation `0.044–0.046 mm`, raw-mesh-to-MRI-voxel mean `0.354–0.447 mm`, **0 voxel collisions** across all `20` Hero / `22` Case 02 audited guides/nerves/ureters/arcs, cream-latex Foley + SDF-inscribed balloon, purple bossed Hem-o-lok clips, teal `3-0 V-Loc` Rocco & VUA sutures!).
+- **Synchronized Tri-Planar MPR (`T2-FUSED`, `T2-AX`, `T2-SAG`, `T2-COR`, `ADC`, `HBV`)**: `.bin.gz` streaming compression, `W/L`, `2× Zoom`, mask overlay + exact 3D mesh-to-plane intersection contours, Shareable **URL Deep-Links** (`Link` button: `?case=&wf=&step=&layout=&scope=&icg=&map=`), PNG Snapshot & Printable HTML Case Summary export, responsive mobile `390×844` layout.
+
+## Verification & QA Ledger
+
+Full numerical verification across Gates `1, 1b, 2, 3, 4, 5, 6, 7, 7b` (coordinate sign checks, surface deviations, zero-collision guide assertions, 3D-vs-ellipsoid volumetry, and SHA-256 parity): see [`ACCURACY_AND_QA_LEDGER.md`](ACCURACY_AND_QA_LEDGER.md).
 
 ## Data Sources, Licenses & Attribution
 
