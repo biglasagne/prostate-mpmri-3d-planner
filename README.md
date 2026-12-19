@@ -2,9 +2,16 @@
 
 Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workflow simulator built from **two real, anonymized, multi-planar multiparametric prostate MRI (mpMRI)** cases from the open **PI-CAI** dataset, calibrated directly against peer-reviewed **CC-BY 4.0 da Vinci intraoperative RARP videos and figures**.
 
-**Live Public Viewer**: https://biglasagne.github.io/prostate-mpmri-3d-planner/
+**Live Public Surgical Planner**: https://biglasagne.github.io/prostate-mpmri-3d-planner/  
+**Live Playable RARP Surgical Simulator**: https://biglasagne.github.io/prostate-mpmri-3d-planner/simulator.html
 
 > **Disclaimer**: Research and educational visualization prototype only — **not cleared for clinical diagnosis, surgical navigation, or treatment decisions**.
+
+## Playable 3D Robotic Surgery Simulator (`simulator.html`)
+
+- **Interactive da Vinci Console Simulation**: Operate dual articulated EndoWrist instruments (`[2]` Fenestrated Bipolar Forceps, `[1]` Monopolar Curved Scissors, `[3]` Hem-o-lok Clip Applier, `[4]` Suction-Irrigator) on the real patient mpMRI prostate anatomy under calibrated `30°-down` / `0°` / `30°-up` xenon endoscopic lighting and `Firefly ICG` fluorescence.
+- **Real-Time Soft-Tissue XPBD Physics & VFX**: Grasp, retract, and lock tissue with the 4th arm (`LMB`/`G`, `T` lock), stretch fascia to tension-induced tearing, incise planes with swept scissor cuts (`LMB`/`Space`), fire monopolar/bipolar cautery (`RMB`/`E`/`Q`) with plasma sparks, buoyant smoke plume, thermal shrinkage/eschar, active bleeding, and clip/cautery hemostasis.
+- **Guided Rehearsal & Safety Telemetry**: Rehearse all 4 video-calibrated RARP workflows (`26` steps) or Free Practice Mode with live tumor Margin Alert (`< 2.0 mm`), NVB Preservation Score, and Estimated Blood Loss (EBL).
 
 
 ## Real da Vinci® RARP Endoscopy vs. Patient-Specific 3D MRI Reconstruction
