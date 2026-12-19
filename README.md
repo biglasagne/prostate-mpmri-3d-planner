@@ -11,6 +11,10 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 
 ![Real da Vinci RARP vs 3D MRI Reconstruction](posters/davinci_vs_3d_comparison.jpg)
 
+### Case 02 Surgical Planning Quad — Massive BPH, Grade III Median Lobe & Anterior GS 4+5 Tumor
+
+![Case 02 Surgical Planning Quad](posters/case02_surgical_quad.jpg)
+
 
 ### Direct Shareable Surgical Views
 - [Case 01 — Right NS Interfascial Release (`NVB-R` Heatmap)](https://biglasagne.github.io/prostate-mpmri-3d-planner/?case=picai_11465_1001489&wf=case01_asymmetric_ns&step=3&layout=3d&scope=1&map=nvb_right)
