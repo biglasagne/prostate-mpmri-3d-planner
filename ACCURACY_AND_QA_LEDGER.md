@@ -2,7 +2,7 @@
 
 **Compiled by**: `qa-critic` (independent read-only auditor)
 **Date**: 2026-12-19
-**Release**: **V5.7** (GitHub Pages commit `f843daf`)
+**Release**: **V5.8** (GitHub Pages commit `d66c332`)
 **Live Public URL**: `https://biglasagne.github.io/prostate-mpmri-3d-planner/`
 **Dataset & Disclaimer**: Anonymized public **PI-CAI** mpMRI (`CC-BY-NC-4.0`, Saha et al., *Lancet Oncology* 2024;25(7):879-887, `doi:10.5281/zenodo.6624726`) + strictly **`CC-BY 4.0`** open-access intraoperative surgical photographs. **Research & educational visualization prototype — NOT for clinical diagnosis or surgical execution.**
 
@@ -22,6 +22,7 @@
 | **Photo Audit** | [`workflow_photo_audit.md`](file:///home/lorenz/.gemini/antigravity/scratch/prostate-mpmri-3d/qa/workflow_photo_audit.md) | All 26 workflow steps: `CC-BY 4.0` photo mapping, console camera math, clinical facts | **RESOLVED in V5.7** (`#95`, `#98`) |
 | **Gate 7** | [`gate7_live_https_final.md`](file:///home/lorenz/.gemini/antigravity/scratch/prostate-mpmri-3d/qa/gate7_live_https_final.md) | Live public HTTPS (`b12a555`) end-to-end desktop `1440×900`, mobile `390×844`, all 4 workflows | **PASS** (`0` console errors, `0` net fails) |
 | **Gate 7b** | *This Ledger (§6)* | Live public HTTPS V5.7 (`f843daf`) verification (`P1–P5`, oblique Step 10, mobile `RARP`, poster `200`) + stress-test (`#102`) | **PASS** (`0` console errors, `0` net fails) |
+| **Gate 7c** | *This Ledger (§7)* + [`live_5_deeplinks_sheet.png`](file:///home/lorenz/.gemini/antigravity/scratch/prostate-mpmri-3d/qa/live_5_deeplinks_sheet.png) | Live public HTTPS V5.8 (`d66c332`) **5-URL deep-link sweep**, `Link` share toast, Case 02 `metrics.json` `NVB-R 29.49 mm` sync | **PASS (`5/5`, `0` errors, `0` fails)** |
 
 ---
 
@@ -79,7 +80,7 @@ Canonical world frame: **Y-up mm** (`+X = Patient Left`, `+Y = Superior`, `+Z = 
 | **Voxel-Mask Meshes Watertight** | **`41 / 41`** | **`41 / 41`** |
 | **Raw Mesh ↔ Voxel Mask Mean Dev (`metrics.json`)** | **`0.447 mm`** (max `4.08 mm`) | **`0.354 mm`** (max `4.442 mm`) |
 | **Blender Build ↔ Export Mean Dev (`build_report.json`)** | **`0.2584 mm`** | **`0.121 mm`** |
-| **V5 Guide Collisions (`B1–B4` cleared, Gate 5)** | **`0` voxel collisions** (`20` guides) | **`0` voxel collisions** |
+| **V5 Guide Collisions (`B1–B4` cleared, Gate 5)** | **`0` voxel collisions** (`20` guides) | **`0` voxel collisions** (`22` guides) |
 | **GLB Size / Nodes / Images / Materials** | **`20.06 MiB`** (`21,031,888 B`) / **`91`** / **`143`** / **`91`** | **`18.53 MiB`** (`19,433,540 B`) / **`91`** / **`143`** / **`91`** |
 | **Bad Names / Missing UV / Missing Normals** | **`[]` / `[]` / `[]`** | **`[]` / `[]` / `[]`** |
 | **6/6 Anatomical Sign Checks** | **6 / 6 PASS** (`+Z Ant`, `-Z Post`, `+Y Sup`, `-Y Inf`, `+X Left`, `SV-L.x > 0`) | **6 / 6 PASS** (`+Z Ant`, `-Z Post`, `+Y Sup`, `-Y Inf`, `+X Left`, `SV-L.x > 0`) |
@@ -128,7 +129,7 @@ Showcase poster: `deploy_ghpages/posters/davinci_vs_3d_comparison.jpg` (`409,155
 | `11465/model.glb` (`21,031,888 B`) | `6cded5ea7a690849` | `6cded5ea7a690849` | `6cded5ea7a690849` | **3-WAY EXACT** |
 | `11194/model.glb` (`19,433,540 B`) | `9532d93602bcdab9` | `9532d93602bcdab9` | `9532d93602bcdab9` | **3-WAY EXACT** |
 | `11465/metrics.json` (`16,763 B`) | `479c2680cdba3f1f` | `479c2680cdba3f1f` | `479c2680cdba3f1f` | **3-WAY EXACT** |
-| `11194/metrics.json` (`20,270 B`) | `a4811f6a9892b101` | `a4811f6a9892b101` | `a4811f6a9892b101` | **3-WAY EXACT** |
+| `11194/metrics.json` (`20,270 B`) | `e88bdb9b689754f3` | `e88bdb9b689754f3` | `e88bdb9b689754f3` | **3-WAY EXACT** *(V5.8 `NVB-R 29.49 mm`)* |
 | `11465/surgical_plan_deep.json` (`17,335 B`) | `0b682ff64203df00` | `0b682ff64203df00` | `0b682ff64203df00` | **3-WAY EXACT** |
 | `11194/surgical_plan_deep.json` (`22,914 B`) | `5ec3984ea2daab7d` | `5ec3984ea2daab7d` | `5ec3984ea2daab7d` | **3-WAY EXACT** |
 | `11465/capsule_heatmap.json` (`194,890 B`) | `662c306daa5cd7a8` | `662c306daa5cd7a8` | `662c306daa5cd7a8` | **3-WAY EXACT** |
@@ -144,4 +145,22 @@ Showcase poster: `deploy_ghpages/posters/davinci_vs_3d_comparison.jpg` (`409,155
 
 ---
 
-**FINAL RELEASE CERTIFICATION**: **`PASS` — V5.7 (`f843daf`) is independently audited end-to-end across raw MRI voxel labeling, 3D geometry & Cycles realism, intraoperative video orientation & licensing, SHA-256 build parity, and live public HTTPS desktop/mobile execution.**
+## 7. Gate 7c — V5.8 Live 5-URL Deep-Link Verification (`d66c332`)
+
+**Contact Sheet**: [`qa/live_5_deeplinks_sheet.png`](file:///home/lorenz/.gemini/antigravity/scratch/prostate-mpmri-3d/qa/live_5_deeplinks_sheet.png) (`2960×1422`, visually inspected via `read_file`)
+**Browser**: Headless Chrome (`1440×900`, `Network.setCacheDisabled: true`, SwiftShader WebGL) against `https://biglasagne.github.io/prostate-mpmri-3d-planner/`
+**Summary**: **`5 / 5 PASS` · `CONSOLE_ERRORS = 0 []` · `NETWORK_FAILS = 0 []`**
+
+| # | Direct Deep-Link Query | Cold Load | Loaded State Verified | Verdict |
+| :-: | :--- | :---: | :--- | :---: |
+| 1 | `?case=picai_11465_1001489&wf=case01_asymmetric_ns&step=3&layout=3d&scope=1&map=nvb_right` | `12.37 s` | `91` structs, `3/5 30°-DOWN · RIGHT GUTTER`, `scope=true`, `Map: NVB-R` (`dist_to_nvb_right_mm`) | **PASS** |
+| 2 | `?case=picai_11465_1001489&wf=standard_anterior_rarp&step=10&layout=3d&scope=1` | `10.02 s` | `91` structs, `10/10 30°-DOWN · ANTERIOR`, oblique VUA/Rocco Foley, `scope=true`, `Map: Off` | **PASS** |
+| 3 | `?case=picai_11465_1001489&wf=retzius_sparing_rarp&step=2&layout=3d&scope=1` | `13.47 s` | `91` structs, `2/6 30°-UP · POSTERIOR` (`12: Bladder / Retzius Space`), `scope=true` | **PASS** |
+| 4 | `?case=picai_11465_1001489&wf=case01_asymmetric_ns&step=5&layout=3d&scope=1&icg=1` | `9.08 s` | `91` structs, `5/5 30°-DOWN · ePLND FOSSA`, `scope=true`, **`icg=true`** (Firefly green NIR) | **PASS** |
+| 5 | `?case=picai_11194_1001217&wf=case02_median_lobe_anterior_tumor&step=2&layout=3d&scope=1&map=dvc` | `11.96 s` | `91` structs, `2/5 30°-DOWN · ANTERIOR`, `scope=true`, **`Map: DVC`** (`dist_to_dvc_mm`), **`#btn-share-link` → `"Link copied"` toast** (`toastHit=true`) | **PASS** |
+
+- **V5.8 Data Sync**: Updated Case 02 `metrics.json` (`nerve_sparing_plan.rationale`: `"NVB-L 31.18 mm, NVB-R 29.49 mm"`) confirmed **3-way SHA-256 exact** (`e88bdb9b689754f3`) across `exports/` ↔ `viewer/dist/` ↔ `deploy_ghpages/`. Both `seg_summary.md` files updated to final V4/V5 `91`-struct parity (`#105`, `#106`).
+
+---
+
+**FINAL RELEASE CERTIFICATION**: **`PASS` — V5.8 (`d66c332`) is independently audited end-to-end across raw MRI voxel labeling, 3D geometry & Cycles realism, intraoperative video orientation & licensing, 5/5 shareable HTTPS deep-links, SHA-256 build parity, and live desktop/mobile execution.**
