@@ -1,0 +1,2875 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Intraoperative RARP Surgical Workflows & Console-View Camera Spec",
+  "description": "Four interactive, step-by-step robot-assisted radical prostatectomy workflows aligned to actual da Vinci console viewing orientation (umbilicus -> pelvic floor, pubis at 12 o'clock for anterior RARP; rectovesical pouch 30-deg-up for Retzius-sparing RARP).",
+  "camera_tuning_status": "video_calibrated_PMC6071518_PMC10954873_PMC10958886",
+  "coordinate_convention_reminder": {
+    "world_axes": "+X=Patient Left, +Y=Superior (Head), +Z=Anterior (Pubis)",
+    "trendelenburg_note": "In steep Trendelenburg (25-30 deg head-down), +Z (anterior abdominal wall/pubis) is ceiling/top, +Y (head) slopes downward toward the camera base, and -Y (feet/pelvic floor) is the target horizon.",
+    "clock_face_warning": "Transperitoneal console view (looking head -> feet, pubis at 12 o'clock) mirrors left/right relative to standard axial MRI (looking feet -> head): on the console monitor, 3 o'clock = Patient RIGHT (-X) and 9 o'clock = Patient LEFT (+X)! Viewer must smoothly interpolate camera.up."
+  },
+  "workflows": [
+    {
+      "id": "standard_anterior_rarp",
+      "title": "Standard Anterior Transperitoneal RARP",
+      "short_title": "Anterior RARP",
+      "applicable_cases": "all",
+      "step_count": 10,
+      "approach": "Transperitoneal anterior (Space of Retzius)",
+      "summary": "Classic 10-step robotic radical prostatectomy sequence matching da Vinci 30-deg-down / 0-deg / 30-deg-up intraoperative camera transitions.",
+      "steps": [
+        {
+          "id": "space_of_retzius",
+          "order": 1,
+          "title": "Develop Space of Retzius",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            130.0,
+            105.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -5.0,
+            10.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.6,
+            0.8
+          ],
+          "camera_fov_deg": 42,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Prevesical / retropubic avascular plane",
+          "surgical_action": "Incise anterior peritoneum lateral to medial umbilical ligaments; sweep loose areolar tissue off pubic arch to expose pubic symphysis, bladder neck, and endopelvic fasciae.",
+          "retraction_cue": "4th arm retracts urachus/bladder dome gently posteriorly-superiorly.",
+          "highlight_structures": [
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right",
+            "bladder_wall",
+            "endopelvic_fascia_left",
+            "endopelvic_fascia_right",
+            "dvc"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "prostatic_fascia_left",
+            "prostatic_fascia_right",
+            "eplnd_zone_left",
+            "eplnd_zone_right"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.65,
+            "pubic_symphysis": 0.72,
+            "pubic_bone_left": 0.58,
+            "pubic_bone_right": 0.58,
+            "endopelvic_fascia_left": 0.5,
+            "endopelvic_fascia_right": 0.5,
+            "dvc": 0.85
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Avoid injury to inferior epigastric vessels laterally during peritoneal drop",
+            "Watch for aberrant obturator / corona mortis vessels along pubic rami",
+            "Stay superficial to detrusor apron unless anterior tumor mandates wide excision"
+          ],
+          "checklist": [
+            "Pubic symphysis skeletonized midline",
+            "Bilateral endopelvic fasciae visualized",
+            "Anterior fat swept off prostatic contour to identify BN junction"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step2 #01-03",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "endopelvic_fascia",
+          "order": 2,
+          "title": "Open Endopelvic Fascia",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            112.0,
+            92.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -8.0,
+            6.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.6,
+            0.8
+          ],
+          "camera_fov_deg": 40,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Arcus tendineus fasciae pelvis (white line)",
+          "surgical_action": "Incise bilateral endopelvic fascia medial to the arcus tendineus ('white line') and sweep levator ani fibers gently laterally off the prostatic capsule down toward the apex.",
+          "retraction_cue": "Contralateral lateral traction with 4th arm / fenestrated bipolar exposes groove.",
+          "highlight_structures": [
+            "arcus_tendineus_left",
+            "arcus_tendineus_right",
+            "endopelvic_fascia_left",
+            "endopelvic_fascia_right",
+            "levator_ani_left",
+            "levator_ani_right",
+            "puboprostatic_ligament_left",
+            "puboprostatic_ligament_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "endopelvic_fascia_left": 0.45,
+            "endopelvic_fascia_right": 0.45,
+            "levator_ani_left": 0.68,
+            "levator_ani_right": 0.68,
+            "prostatic_capsule": 0.35,
+            "bladder_wall": 0.38
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Avoid deep lateral incision into levator muscle bellies or accessory pudendal arteries",
+            "Stop before tearing puboprostatic ligaments prematurely if sparing anterior support",
+            "Beware engorged periprostatic venous sinuses inside lateral gutter"
+          ],
+          "checklist": [
+            "White line clearly identified bilaterally",
+            "Levator sling peeled cleanly to apical notch",
+            "Puboprostatic ligaments preserved for apical orientation"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step2 #04-12",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall",
+              "levator_ani_left",
+              "levator_ani_right"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "dvc_control",
+          "order": 3,
+          "title": "Ligate DVC & Expose Apex",
+          "robotic_lens": "0\u00b0 / 30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            76.0,
+            72.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -16.0,
+            10.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.52,
+            0.85
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Subpubic anterior retropubic plane (Santorini)",
+          "surgical_action": "Control dorsal venous complex (DVC / deep dorsal vein) via barbed suture ligation or selective division-and-oversew just superior to the apex without entrapping the rhabdosphincter.",
+          "retraction_cue": "Cranial traction on prostate base pulls apex clear of pubic arch overhang.",
+          "highlight_structures": [
+            "dvc",
+            "deep_dorsal_vein",
+            "puboprostatic_ligament_left",
+            "puboprostatic_ligament_right",
+            "external_urethral_sphincter",
+            "afms",
+            "pubic_symphysis"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "pubic_symphysis": 0.32,
+            "pubic_bone_left": 0.25,
+            "pubic_bone_right": 0.25,
+            "dvc": 1.0,
+            "deep_dorsal_vein": 1.0,
+            "afms": 0.85,
+            "external_urethral_sphincter": 0.92
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "High-volume venous hemorrhage if DVC needle cuts rather than encompasses plexus",
+            "Avoid deep anterior bites that trap external urethral sphincter fibers",
+            "Assess anterior tumor margin before deciding Hood-sparing vs en-bloc DVC excision"
+          ],
+          "checklist": [
+            "Apex-to-pubis distance reviewed",
+            "DVC / deep dorsal vein controlled flush against AFMS",
+            "Anterior margin intact without positive-margin skiving"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step6 #01-06",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "0\u00b0 / 30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "pubic_symphysis"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "bladder_neck_ant",
+          "order": 4,
+          "title": "Anterior Bladder Neck Transection",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            105.0,
+            95.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            18.0,
+            5.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.7,
+            0.71
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Prostatovesical junction (anterior detrusor collar)",
+          "surgical_action": "Use Foley balloon tug to identify the prostatovesical fat contour; divide anterior bladder neck muscles layer-by-layer until encountering the anterior prostatic urethra and yellow Foley catheter.",
+          "retraction_cue": "4th arm draws bladder dome anteriorly/superiorly; bedside assistant tugs Foley balloon.",
+          "highlight_structures": [
+            "bladder_neck",
+            "foley_catheter",
+            "foley_balloon",
+            "bladder_wall",
+            "prostatic_urethra",
+            "detrusor_apron"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.36,
+            "bladder_lumen": 0.12,
+            "foley_catheter": 0.95,
+            "foley_balloon": 0.72,
+            "bladder_neck": 0.96,
+            "prostatic_capsule": 0.28
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Entering too distally buttonholes prostatic base (positive margin risk!)",
+            "Entering too proximally creates oversized bladder neck requiring reconstruction",
+            "Inspect for anterior TZ/AFMS lesion encroaching on bladder wall fold"
+          ],
+          "checklist": [
+            "Foley balloon seated at internal meatus",
+            "Anterior circular fibers preserved if oncologically safe",
+            "Prostatic urethra entered cleanly; catheter looped upward for traction"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step3 #02-08",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall",
+              "foley_balloon"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "bladder_neck_post",
+          "order": 5,
+          "title": "Posterior Bladder Neck & Trigone",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            95.0,
+            65.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            24.0,
+            -18.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.6,
+            0.8
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Retrotrigonal / vesicoprostatic curtain",
+          "surgical_action": "Inspect internal trigone and pinpoint both ureteric orifices (crucial with median lobe!); divide posterior bladder neck full-thickness straight down through the vertical retrotrigonal layer.",
+          "retraction_cue": "Foley catheter pulled sharply toward ceiling (pubis) elevates posterior base.",
+          "highlight_structures": [
+            "bladder_trigone",
+            "ureteric_orifice_left",
+            "ureteric_orifice_right",
+            "retrotrigonal_fascia",
+            "bladder_neck",
+            "median_lobe",
+            "seminal_vesicle_left",
+            "seminal_vesicle_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.2,
+            "bladder_lumen": 0.05,
+            "bladder_trigone": 0.96,
+            "ureteric_orifice_left": 1.0,
+            "ureteric_orifice_right": 1.0,
+            "retrotrigonal_fascia": 0.55
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Inadvertent injury or cautery near ureteric orifices (especially with protruding median lobe!)",
+            "Avoid subtrigonal tunneling into the bladder muscularis",
+            "Do not march too posteriorly onto the anterior rectal wall"
+          ],
+          "checklist": [
+            "Both ureteric orifices visually confirmed safe",
+            "Any intravesical median lobe retracted superiorly before cutting",
+            "Retrotrigonal layer opened squarely to reveal vasa & SV"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10931727 Fig1-2 / PMC5161016 Fig5",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "foley_catheter",
+              "median_lobe"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "sv_vas_dissection",
+          "order": 6,
+          "title": "Vas Deferens & Seminal Vesicles",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            90.0,
+            52.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            22.0,
+            -16.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.62,
+            0.78
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Retrovesical vas/SV compartment",
+          "surgical_action": "Grasp bilateral vasa deferentia medially, divide cleanly, then peel both seminal vesicles out of their investment using cold dissection and small Hem-o-lok clips along the lateral SV tips.",
+          "retraction_cue": "4th arm holds both vasa & SVs straight upward/anteriorly toward pubic arch.",
+          "highlight_structures": [
+            "vas_deferens_left",
+            "vas_deferens_right",
+            "seminal_vesicle_left",
+            "seminal_vesicle_right",
+            "ejaculatory_duct_left",
+            "ejaculatory_duct_right",
+            "ureter_left",
+            "ureter_right",
+            "nvb_left",
+            "nvb_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.16,
+            "rectal_wall": 0.22,
+            "seminal_vesicle_left": 1.0,
+            "seminal_vesicle_right": 1.0,
+            "vas_deferens_left": 1.0,
+            "vas_deferens_right": 1.0,
+            "nvb_left": 1.0,
+            "nvb_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Thermal injury to pelvic plexus / cavernous nerve fibers right at lateral SV tips!",
+            "Dissecting distal SV arteries without clips causes brisk retrovesical bleeding",
+            "Keep distal pelvic ureters safely lateral above SV tips"
+          ],
+          "checklist": [
+            "Bilateral vasa divided medial to ampullae",
+            "Athermal control of SV tip arteries",
+            "Both SVs fully mobilized en bloc with prostate base"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC5161016 Fig5B / PMC10931727 Fig2A",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 RETROVESICAL",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "vas_deferens_left",
+              "vas_deferens_right",
+              "seminal_vesicle_left",
+              "seminal_vesicle_right"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "posterior_plane_dvf",
+          "order": 7,
+          "title": "Posterior Plane (Denonvilliers' Fascia)",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            74.0,
+            32.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -4.0,
+            -16.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.52,
+            0.85
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Rectoprostatic plane (Denonvilliers' fascia)",
+          "surgical_action": "Incise Denonvilliers' fascia transversely below the base (anterior layer for maximal NS vs posterior layer/prerectal fat for posterior PZ tumor risk); sweep yellow prerectal fat gently down off the capsule to the apex.",
+          "retraction_cue": "Continuous anterior tenting of SV-vas bundle lifts prostate off rectum.",
+          "highlight_structures": [
+            "denonvilliers_fascia",
+            "rectal_wall",
+            "pz_left",
+            "pz_right",
+            "index_lesion",
+            "nvb_left",
+            "nvb_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "denonvilliers_fascia": 0.56,
+            "rectal_wall": 0.42,
+            "prostatic_capsule": 0.28,
+            "pz_left": 0.85,
+            "pz_right": 0.85,
+            "nvb_left": 1.0,
+            "nvb_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Rectal injury (buttonhole/thermal) if dissecting too deep past pale longitudinal rectal fibers!",
+            "Posterior positive margin if entering capsule over posterior PZ tumor",
+            "Stay midline between the two posterolateral NVB grooves"
+          ],
+          "checklist": [
+            "Plane chosen anterior vs posterior to DVF matches tumor MRI",
+            "Prerectal fat cleanly separated down to prostatic apex",
+            "Anterior rectal wall intact without ecchymosis or thermal blanch"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step5 / DVF antegrade",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 DVF PLANE",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "seminal_vesicle_left",
+              "seminal_vesicle_right",
+              "rectal_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "pedicles_and_nvb",
+          "order": 8,
+          "title": "Prostatic Pedicles & Nerve-Sparing",
+          "robotic_lens": "30\u00b0 down (lateralized)",
+          "camera_position_mm": [
+            -52.0,
+            68.0,
+            52.0
+          ],
+          "camera_target_mm": [
+            22.0,
+            0.0,
+            -10.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.58,
+            0.81
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Anterior Prostate / Pubis (12 o'clock)",
+            "bottom": "Posterior Capsule / DVF / Rectum (6 o'clock)",
+            "left": "Prostate Medial",
+            "right": "Pelvic Sidewall / Levator"
+          },
+          "active_dissection_plane": "Intrafascial (prostatic fascia) vs Interfascial/Extrafascial (levator fascia)",
+          "surgical_action": "Apply athermal Hem-o-lok clips on prostatic arterial and venous pedicles immediately medial to the cavernous nerves; peel NVB posterolaterally off the capsule along the grade-specific plane (green/amber/red). Recommend cold 4\u00b0C irrigation & athermal Hem-o-lok clips (PMC6071518 Step 5).",
+          "retraction_cue": "Contralateral anterior-medial roll rotates target posterolateral gutter upward.",
+          "highlight_structures": [
+            "nvb_left",
+            "nvb_right",
+            "vascular_pedicle_left_artery",
+            "vascular_pedicle_right_artery",
+            "vascular_pedicle_left_vein",
+            "vascular_pedicle_right_vein",
+            "clip_markers_left",
+            "clip_markers_right",
+            "prostatic_fascia_left",
+            "prostatic_fascia_right",
+            "levator_fascia_left",
+            "levator_fascia_right",
+            "ns_plane_left",
+            "ns_plane_right",
+            "ece_risk_zone"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_bone_left",
+            "pubic_bone_right",
+            "hip_bone_left",
+            "hip_bone_right",
+            "iliac_artery_left",
+            "iliac_artery_right",
+            "iliac_vein_left",
+            "iliac_vein_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_vein_left",
+            "internal_iliac_vein_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.24,
+            "rectal_wall": 0.2,
+            "clip_markers_left": 1.0,
+            "clip_markers_right": 1.0,
+            "ns_plane_left": 0.45,
+            "ns_plane_right": 0.45,
+            "prostatic_fascia_left": 0.34,
+            "levator_fascia_right": 0.34,
+            "ece_risk_zone": 0.85,
+            "bladder_wall": 0.15
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "NO monopolar/excessive bipolar cautery adjacent to NVB!",
+            "Avoid capsular incision (positive margin) near ECE risk zone",
+            "Watch for accessory arterial branches entering posterolateral midgland"
+          ],
+          "checklist": [
+            "Side-specific NS grade verified against tumor distance",
+            "Athermal clips seated cleanly on arterial/venous pedicles",
+            "Continuous NVB traced from base past midgland to apex"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step5 #02-12",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 LATERALIZED",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "prostatic_capsule",
+              "rectal_wall"
+            ],
+            "heatmap_channel": "dist_to_index_lesion_mm",
+            "consumable_cues": {
+              "clip_hex": "#7C5CFF",
+              "clip_alt_hex": "#D4AF37"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "apical_urethral_division",
+          "order": 9,
+          "title": "Apical Dissection & Urethral Division",
+          "robotic_lens": "30\u00b0 down / 0\u00b0",
+          "camera_position_mm": [
+            0.0,
+            72.0,
+            65.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -24.0,
+            5.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.5,
+            0.86
+          ],
+          "camera_fov_deg": 34,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Apex-rhabdosphincter-membranous urethra junction",
+          "surgical_action": "Rotate apex gently to trace exact prostatic apical lobes (watch for posterior apical overhang!); divide DVC flush and transect membranous urethra COLD right at the apex preserving maximum MUL and rhabdosphincter.",
+          "retraction_cue": "4th arm applies gentle cranial tension on freed prostate base to unfold MUL.",
+          "highlight_structures": [
+            "membranous_urethra",
+            "external_urethral_sphincter",
+            "bulbar_urethra",
+            "prostatic_urethra",
+            "verumontanum",
+            "foley_catheter",
+            "puboprostatic_ligament_left",
+            "puboprostatic_ligament_right",
+            "levator_ani_left",
+            "levator_ani_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.3,
+            "pz_left": 0.55,
+            "pz_right": 0.55,
+            "membranous_urethra": 1.0,
+            "external_urethral_sphincter": 0.88,
+            "foley_catheter": 0.88,
+            "levator_ani_left": 0.42,
+            "levator_ani_right": 0.42
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Apical positive surgical margin (most common PSM site!) if cutting inside gland lip",
+            "Cautery at stump thermally damages rhabdosphincter \u2192 incontinence",
+            "Cutting too distally loses precious membranous urethral length (MUL)"
+          ],
+          "checklist": [
+            "Anterior and posterior apical borders visually cleared",
+            "Cold sharp scissors division of membranous urethra",
+            "Rhabdosphincter horseshoe collar preserved; specimen placed in bag"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step6 / PMC10776665 Fig1 / PMC11628903 Fig2",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN / 0\u00b0 \u00b7 APEX",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "puboprostatic_ligament_left",
+              "puboprostatic_ligament_right"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "rocco_anastomosis_eplnd",
+          "order": 10,
+          "title": "Rocco Stitch, Anastomosis & ePLND",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            82.0,
+            52.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -22.0,
+            -4.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.45,
+            0.89
+          ],
+          "camera_fov_deg": 40,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Posterior musculofascial & vesicourethral reconstruction + iliac/obturator ePLND",
+          "surgical_action": "Place posterior Rocco stitch uniting Denonvilliers'/bladder neck to median fibrous raphe; perform running tension-free vesicourethral anastomosis over 18Fr Foley; complete bilateral ePLND packet inside iliac/obturator template if indicated. Note: Rocco/VUA barbed 3-0 V-Loc suture renders in teal-cyan (#2B95B8) matching Step 7 video; pull bladder toward urethral stump only \u2014 never tug the fragile stump cranially!",
+          "retraction_cue": "Cranial traction eases posterior approximation; medial retraction exposes obturator fossa.",
+          "highlight_structures": [
+            "rocco_suture_guides",
+            "anastomosis_ring",
+            "membranous_urethra",
+            "bladder_neck",
+            "foley_catheter",
+            "eplnd_zone_left",
+            "eplnd_zone_right",
+            "obturator_nerve_left",
+            "obturator_nerve_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "lymph_node_ext_iliac_left",
+            "lymph_node_ext_iliac_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pz_left",
+            "pz_right",
+            "tz_left",
+            "tz_right",
+            "cz_left",
+            "cz_right",
+            "afms",
+            "prostatic_capsule",
+            "index_lesion",
+            "ece_risk_zone"
+          ],
+          "opacity_overrides": {
+            "rocco_suture_guides": 1.0,
+            "anastomosis_ring": 0.95,
+            "bladder_wall": 0.22,
+            "eplnd_zone_left": 0.28,
+            "eplnd_zone_right": 0.28,
+            "obturator_nerve_left": 1.0,
+            "obturator_nerve_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Obturator nerve injury during ePLND packet clipping",
+            "External/internal iliac vein avulsion (corona mortis tributaries)",
+            "Suture entrapment of ureteric orifices or urinary leak on irrigation check"
+          ],
+          "checklist": [
+            "Watertight anastomosis tested with 150 mL saline",
+            "Bilateral obturator nerves verified intact post-ePLND",
+            "Complete hemostasis at reduced pneumoperitoneum"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step7 #03-12",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "suture_hex": "#2B95B8",
+              "suture_alt_hex": "#5A4699",
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "retzius_sparing_rarp",
+      "title": "Retzius-Sparing (Posterior / Bocciardi) RARP",
+      "short_title": "Retzius-Sparing",
+      "applicable_cases": "posterior_or_organ_confined_only (CONTRAINDICATED in Case 02 anterior high-risk!)",
+      "step_count": 6,
+      "approach": "Transperitoneal posterior (Pouch of Douglas)",
+      "summary": "6-step posterior-first RARP preserving the entire anterior space of Retzius, puboprostatic ligaments, DVC, and endopelvic fascia for maximal early urinary continence. Contraindicated when anterior capsule/DVC is threatened.",
+      "steps": [
+        {
+          "id": "rs_rectovesical_incision",
+          "order": 1,
+          "title": "Incise Rectovesical Pouch",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            88.0,
+            -78.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            8.0,
+            6.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 42,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Parietal peritoneum of Pouch of Douglas",
+          "surgical_action": "Make a curved transverse peritoneal incision in the rectovesical pouch anterior to the rectum directly over the bulging seminal vesicles and vasa deferentia.",
+          "retraction_cue": "Assistant/4th arm elevates posterior bladder wall anteriorly; rectum falls away.",
+          "highlight_structures": [
+            "rectovesical_pouch",
+            "rectal_wall",
+            "bladder_wall",
+            "seminal_vesicle_left",
+            "seminal_vesicle_right",
+            "vas_deferens_left",
+            "vas_deferens_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "rectovesical_pouch": 0.62,
+            "rectal_wall": 0.25,
+            "bladder_wall": 0.44,
+            "seminal_vesicle_left": 0.96,
+            "seminal_vesicle_right": 0.96
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Check MRI first: CONTRAINDICATED if anterior tumor threatens DVC/detrusor apron!",
+            "Rectal wall perforation if incision drifts too posteriorly",
+            "Keep lateral wings clear of distal pelvic ureters"
+          ],
+          "checklist": [
+            "No anterior capsule/DVC tumor abutment verified on MRI",
+            "Peritoneal flap stayed high on posterior bladder",
+            "Both SV/vas contours bulging underneath"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1A",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall",
+              "rectal_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        },
+        {
+          "id": "rs_sv_vas",
+          "order": 2,
+          "title": "Early Vas & SV Mobilization",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            74.0,
+            -70.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            14.0,
+            -4.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Retrovesical ampulla / SV envelope",
+          "surgical_action": "Isolate and transect both vasa deferentia first; mobilize bilateral seminal vesicles completely using athermal dissection and clips at the lateral tips before touching the bladder neck.",
+          "retraction_cue": "Two temporary transabdominal hitch sutures or 4th arm hold peritoneal edges open.",
+          "highlight_structures": [
+            "vas_deferens_left",
+            "vas_deferens_right",
+            "seminal_vesicle_left",
+            "seminal_vesicle_right",
+            "ureter_left",
+            "ureter_right",
+            "nvb_left",
+            "nvb_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis"
+          ],
+          "opacity_overrides": {
+            "rectal_wall": 0.25,
+            "bladder_wall": 0.24,
+            "vas_deferens_left": 1.0,
+            "vas_deferens_right": 1.0,
+            "seminal_vesicle_left": 1.0,
+            "seminal_vesicle_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Tight working window compared to anterior RARP \u2014 watch lateral pelvic plexus",
+            "Avoid thermal injury at SV tips and adjacent distal ureters"
+          ],
+          "checklist": [
+            "Complete bilateral SV mobilization achieved",
+            "Distal ureters intact laterally",
+            "Posterior prostatic base fully exposed"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1A",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "vas_deferens_left",
+              "vas_deferens_right",
+              "rectal_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        },
+        {
+          "id": "rs_posterior_dvf",
+          "order": 3,
+          "title": "Posterior Plane to Apex",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            64.0,
+            -68.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -6.0,
+            4.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Denonvilliers' fascia anterior/posterior layer",
+          "surgical_action": "Develop the antegrade posterior plane between Denonvilliers' fascia and rectum all the way down to the prostatic apex and membranous urethra.",
+          "retraction_cue": "Posterior prostate base elevated anteriorly using mobilized vasa/SVs.",
+          "highlight_structures": [
+            "denonvilliers_fascia",
+            "rectal_wall",
+            "pz_left",
+            "pz_right",
+            "membranous_urethra",
+            "nvb_left",
+            "nvb_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "denonvilliers_fascia": 0.56,
+            "rectal_wall": 0.22,
+            "prostatic_capsule": 0.28,
+            "nvb_left": 1.0,
+            "nvb_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Monitor posterior tumor distance to DVF & rectal wall continuously",
+            "Avoid sharp entry into rectal longitudinal muscle near apical flexure"
+          ],
+          "checklist": [
+            "Denonvilliers' plane completed to apical notch",
+            "Rectum safely reflected posteriorly throughout"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1A-B",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "seminal_vesicle_left",
+              "seminal_vesicle_right"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        },
+        {
+          "id": "rs_lateral_nvb_pedicles",
+          "order": 4,
+          "title": "Lateral Pedicles & Intrafascial NVB",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            76.0,
+            -64.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -2.0,
+            6.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 36,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Posterolateral intrafascial (Veil) plane",
+          "surgical_action": "Control prostatic pedicles laterally with athermal Hem-o-lok clips; sweep neurovascular bundles off the posterolateral capsule working from posterior to anterior under direct 30\u00b0-up vision.",
+          "retraction_cue": "Prostate rotated contralaterally toward the opposite pelvic sidewall.",
+          "highlight_structures": [
+            "nvb_left",
+            "nvb_right",
+            "prostatic_fascia_left",
+            "prostatic_fascia_right",
+            "vascular_pedicle_left_artery",
+            "vascular_pedicle_right_artery",
+            "clip_markers_left",
+            "clip_markers_right",
+            "ns_plane_left",
+            "ns_plane_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "hip_bone_left",
+            "hip_bone_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.24,
+            "rectal_wall": 0.18,
+            "prostatic_fascia_left": 0.38,
+            "prostatic_fascia_right": 0.38,
+            "ns_plane_left": 0.45,
+            "ns_plane_right": 0.45,
+            "clip_markers_left": 1.0,
+            "clip_markers_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Do not apply monopolar energy inside lateral prostatic fascial plane",
+            "Tailor side-specific plane (intrafascial vs interfascial) to ipsilateral tumor risk"
+          ],
+          "checklist": [
+            "Both pedicles clipped athermally",
+            "Anterior-lateral surface freed up to detrusor apron edge"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1B",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "prostatic_capsule"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        },
+        {
+          "id": "rs_anterior_hood_dvc",
+          "order": 5,
+          "title": "Preserve Anterior Hood & Retzius Space",
+          "robotic_lens": "30\u00b0 up",
+          "camera_position_mm": [
+            0.0,
+            85.0,
+            -72.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            5.0,
+            12.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Sub-DVC / posterior face of detrusor apron",
+          "surgical_action": "Develop the narrow avascular plane hugging the anterior prostatic capsule/AFMS purely from behind \u2014 leaving the space of Retzius, endopelvic fascia, puboprostatic ligaments, DVC, and detrusor apron completely UNTOUCHED.",
+          "retraction_cue": "Gentle inferior-posterior tension peels prostate away from intact Santorini plexus.",
+          "highlight_structures": [
+            "detrusor_apron",
+            "dvc",
+            "puboprostatic_ligament_left",
+            "puboprostatic_ligament_right",
+            "endopelvic_fascia_left",
+            "endopelvic_fascia_right",
+            "afms",
+            "external_urethral_sphincter"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "detrusor_apron": 0.56,
+            "dvc": 0.85,
+            "endopelvic_fascia_left": 0.42,
+            "endopelvic_fascia_right": 0.42,
+            "puboprostatic_ligament_left": 0.95,
+            "puboprostatic_ligament_right": 0.95,
+            "prostatic_capsule": 0.28,
+            "rectal_wall": 0.22
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "HIGH anterior positive-margin risk if anterior tumor abuts capsule/AFMS!",
+            "Limited visibility of DVC venous bleeding \u2014 gentle blunt sweep only"
+          ],
+          "checklist": [
+            "Space of Retzius and DVC remain completely intact",
+            "No breach into anterior tumor capsule"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1C",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "afms"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        },
+        {
+          "id": "rs_bladder_neck_vua",
+          "order": 6,
+          "title": "Bladder Neck & Posterior Anastomosis",
+          "robotic_lens": "30\u00b0 up / 30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            78.0,
+            -62.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -6.0,
+            8.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Retrovesical bladder neck & anastomosis under intact Hood",
+          "surgical_action": "Divide bladder neck working posteriorly-to-anteriorly (sparing ureteric orifices), sharply divide membranous urethra at apex, and complete tension-free vesicourethral anastomosis inside the intact pelvic suspension.",
+          "retraction_cue": "Foley tip guides circumferential anastomosis starting at the 12 o'clock (anterior) wall.",
+          "highlight_structures": [
+            "bladder_neck",
+            "bladder_trigone",
+            "ureteric_orifice_left",
+            "ureteric_orifice_right",
+            "membranous_urethra",
+            "anastomosis_ring",
+            "foley_catheter",
+            "detrusor_apron"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pz_left",
+            "pz_right",
+            "tz_left",
+            "tz_right",
+            "cz_left",
+            "cz_right",
+            "afms",
+            "prostatic_capsule"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.26,
+            "anastomosis_ring": 0.96,
+            "membranous_urethra": 1.0,
+            "foley_catheter": 0.9,
+            "detrusor_apron": 0.4,
+            "rectal_wall": 0.22
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Reversed anterior-first anastomosis ergonomics under 30\u00b0-up view",
+            "Protect ureteric orifices during posterior-to-anterior bladder neck closure"
+          ],
+          "checklist": [
+            "Bladder neck preserved / mucosa-to-mucosa VUA watertight",
+            "Peritoneal incision closed with running absorbable suture"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10954873 Fig1C / RS VUA",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "suture_hex": "#2B95B8",
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "case01_asymmetric_ns",
+      "title": "Case 01 Plan: Asymmetric Nerve-Sparing (Right PZ GS 3+4)",
+      "short_title": "Case 01 Asymmetric NS",
+      "applicable_cases": "picai_11465_1001489",
+      "step_count": 5,
+      "approach": "Anterior RARP with left intrafascial + right interfascial/partial release",
+      "summary": "Patient-specific 5-step plan for Case 01: 57.4 cc gland (IPP 2.6 mm, Grade I; 5 traced BPH nodules 1.99 cc), right midgland posterolateral PZ GS 3+4 abutting capsule (0.00 mm; 20.3 mm / 170.6 mm\u00b2 / 40.7\u00b0 contact), 3.95 mm from right NVB (caution) vs 29.74 mm from left NVB (safe), 14.7 mm MUL (favorable), 4 benign-appearing sub-cm ext. iliac nodes. Retzius-sparing: candidate=true.",
+      "steps": [
+        {
+          "id": "c01_overview",
+          "order": 1,
+          "title": "Asymmetric Risk & Margin Map",
+          "robotic_lens": "30\u00b0 down (planning)",
+          "camera_position_mm": [
+            62.0,
+            42.0,
+            -68.0
+          ],
+          "camera_target_mm": [
+            -4.0,
+            -2.0,
+            0.0
+          ],
+          "camera_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_fov_deg": 40,
+          "screen_orientation": {
+            "top": "Superior / Base",
+            "bottom": "Inferior / Apex",
+            "left": "Anterior / Pubis",
+            "right": "Posterior / Rectum"
+          },
+          "active_dissection_plane": "Side-specific nerve-sparing grading",
+          "surgical_action": "Review asymmetric oncologic risk: left side wide clearance (29.74 mm, green intrafascial Veil) vs right posterolateral midgland 7:30-9:00 o'clock tumor contacting capsule (0.00 mm, amber interfascial / partial release).",
+          "retraction_cue": "Compare left vs right NVB proximity vectors before draping.",
+          "highlight_structures": [
+            "index_lesion",
+            "ece_risk_zone",
+            "nvb_left",
+            "nvb_right",
+            "ns_plane_left",
+            "ns_plane_right",
+            "prostatic_capsule",
+            "rectal_wall"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "hip_bone_left",
+            "hip_bone_right",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.22,
+            "pz_left": 0.45,
+            "pz_right": 0.36,
+            "tz_left": 0.32,
+            "tz_right": 0.32,
+            "ns_plane_left": 0.46,
+            "ns_plane_right": 0.5,
+            "ece_risk_zone": 0.85,
+            "rectal_wall": 0.28
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": true,
+              "position_mm": -4.26
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": -22.64
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 1.45
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": true,
+          "intraoperative_dangers": [
+            "Right capsule contact length ~20.3 mm elevates pT3a ECE risk!",
+            "Do not attempt right intrafascial peeling over 7:30-9:00 o'clock bulge"
+          ],
+          "checklist": [
+            "Left plane set to Intrafascial (green)",
+            "Right plane set to Interfascial / Partial (amber)",
+            "Rectal clearance confirmed safe (13.76 mm)"
+          ],
+          "case_specific_note": "RP-confirmed GS 3+4 (ISUP 2), PSA 6.4, PSAD 0.111, IPP 2.6 mm (Grade I), 5 BPH nodules (1.99 cc), 4 benign sub-cm ext. iliac nodes. Retzius-sparing: candidate=true.",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": false,
+            "lens_angle_badge": "PLANNING \u00b7 ASYMMETRIC NS",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [],
+            "heatmap_channel": "dist_to_index_lesion_mm",
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c01_left_intrafascial",
+          "order": 2,
+          "title": "Left Full Intrafascial (Veil) Spare",
+          "robotic_lens": "30\u00b0 down (left gutter)",
+          "camera_position_mm": [
+            -52.0,
+            68.0,
+            52.0
+          ],
+          "camera_target_mm": [
+            22.0,
+            -2.0,
+            -6.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.58,
+            0.81
+          ],
+          "camera_fov_deg": 34,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Left prostatic fascia (intrafascial / Veil)",
+          "surgical_action": "With 29.74 mm distance to the right-sided tumor, develop the left intrafascial plane directly medial to prostatic_fascia_left, clipping left pedicles athermally to preserve the entire left cavernous nerve plexus.",
+          "retraction_cue": "Rotate prostate rightward toward -X to open left posterolateral groove.",
+          "highlight_structures": [
+            "nvb_left",
+            "prostatic_fascia_left",
+            "ns_plane_left",
+            "clip_markers_left",
+            "vascular_pedicle_left_artery",
+            "vascular_pedicle_left_vein",
+            "pz_left"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "hip_bone_left",
+            "pubic_bone_left",
+            "iliac_artery_left",
+            "iliac_artery_right",
+            "iliac_vein_left",
+            "iliac_vein_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_vein_left",
+            "internal_iliac_vein_right",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.24,
+            "prostatic_fascia_left": 0.42,
+            "ns_plane_left": 0.5,
+            "clip_markers_left": 1.0,
+            "nvb_left": 1.0,
+            "rectal_wall": 0.22,
+            "bladder_wall": 0.15
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Zero thermal energy beside left SV tip and left pedicle clips",
+            "Preserve Veil tissue down to left apical notch"
+          ],
+          "checklist": [
+            "Athermal Hem-o-lok clips on left pedicle",
+            "Left NVB preserved intact base-to-apex"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step5 (left spare)",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 LEFT GUTTER",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "prostatic_capsule",
+              "rectal_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "clip_hex": "#7C5CFF"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c01_right_caution_release",
+          "order": 3,
+          "title": "Right Tumor-Facing Interfascial Release",
+          "robotic_lens": "30\u00b0 down (right gutter)",
+          "camera_position_mm": [
+            52.0,
+            68.0,
+            52.0
+          ],
+          "camera_target_mm": [
+            -22.0,
+            -4.0,
+            -1.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.58,
+            0.81
+          ],
+          "camera_fov_deg": 34,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Right levator fascia (interfascial / incremental wide)",
+          "surgical_action": "Step laterally outside the right capsule bulge (ece_risk_zone) along levator_fascia_right, leaving a cuff of lateral pelvic fascia over the 7:30-9:00 o'clock lesion; verify 3.95 mm buffer to right NVB and 13.76 mm to rectum.",
+          "retraction_cue": "Tilt prostate leftward (+X); avoid aggressive traction directly over lesion bulge.",
+          "highlight_structures": [
+            "index_lesion",
+            "ece_risk_zone",
+            "nvb_right",
+            "levator_fascia_right",
+            "ns_plane_right",
+            "clip_markers_right",
+            "vascular_pedicle_right_artery",
+            "denonvilliers_fascia",
+            "rectal_wall"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "hip_bone_right",
+            "pubic_bone_right",
+            "obturator_internus_right",
+            "iliac_artery_left",
+            "iliac_artery_right",
+            "iliac_vein_left",
+            "iliac_vein_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_vein_left",
+            "internal_iliac_vein_right",
+            "pubic_bone_left"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.22,
+            "pz_right": 0.36,
+            "index_lesion": 1.0,
+            "ece_risk_zone": 0.88,
+            "levator_fascia_right": 0.44,
+            "ns_plane_right": 0.52,
+            "clip_markers_right": 1.0,
+            "denonvilliers_fascia": 0.46,
+            "rectal_wall": 0.3,
+            "bladder_wall": 0.15
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": true,
+              "position_mm": -4.26
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": true,
+          "intraoperative_dangers": [
+            "CRITICAL: Right capsular abutment (0.00 mm) \u2014 DO NOT skive into capsule!",
+            "Right NVB only 3.95 mm away (caution) \u2014 accept partial/incremental nerve sacrifice if tissue feels tethered",
+            "Keep right Denonvilliers' layer intact posteriorly if indurated"
+          ],
+          "checklist": [
+            "Tissue cuff left intact over 7:30-9:00 o'clock bulge",
+            "Intraoperative frozen section (if NeuroSAFE used) considered",
+            "Right rectal wall untouched (13.76 mm margin)"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step5 (right caution)",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 RIGHT GUTTER",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "prostatic_capsule",
+              "rectal_wall"
+            ],
+            "heatmap_channel": "dist_to_nvb_right_mm",
+            "consumable_cues": {
+              "clip_hex": "#D4AF37"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c01_apex_mul",
+          "order": 4,
+          "title": "Apical Continence (14.7 mm MUL)",
+          "robotic_lens": "30\u00b0 down / 0\u00b0",
+          "camera_position_mm": [
+            0.0,
+            72.0,
+            65.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -24.0,
+            5.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.5,
+            0.86
+          ],
+          "camera_fov_deg": 34,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Apex / rhabdosphincter / membranous urethra",
+          "surgical_action": "Capitalize on favorable 14.7 mm membranous urethral length and 20.0 mm apex-to-pubis distance; divide membranous urethra sharply cold flush with apex while respecting intact external urethral sphincter.",
+          "retraction_cue": "Gentle cranial retraction unfolds full membranous urethral tube.",
+          "highlight_structures": [
+            "membranous_urethra",
+            "external_urethral_sphincter",
+            "bulbar_urethra",
+            "puboprostatic_ligament_left",
+            "puboprostatic_ligament_right",
+            "dvc",
+            "rocco_suture_guides",
+            "anastomosis_ring"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "membranous_urethra": 1.0,
+            "external_urethral_sphincter": 0.88,
+            "prostatic_capsule": 0.3,
+            "rocco_suture_guides": 0.9,
+            "anastomosis_ring": 0.9
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Tumor sits 20.49 mm from MU (safe!) \u2014 do not over-resect functional sphincter",
+            "Cold division only to avoid thermal sphincter damage"
+          ],
+          "checklist": [
+            "Maximal MUL preserved (~14.7 mm)",
+            "Rocco stitch + watertight VUA planned"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step6 / PMC11628903 Fig2",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN / 0\u00b0 \u00b7 APEX",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "suture_hex": "#2B95B8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c01_eplnd_check",
+          "order": 5,
+          "title": "Iliac Nodal & Template Review",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            122.0,
+            102.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            32.0,
+            6.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.6,
+            0.8
+          ],
+          "camera_fov_deg": 44,
+          "screen_orientation": {
+            "top": "Pubic Bone / Cooper's (distal, 12 o'clock)",
+            "bottom": "Ureter / Common Iliac (proximal, 6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Bilateral ePLND template & sub-cm ext. iliac node check",
+          "surgical_action": "Inspect wide-FOV external/internal iliac vessels, bilateral obturator nerves, distal ureters, and benign-appearing sub-cm external iliac ovals seen on MRI (no enlarged suspicious lymphadenopathy!). MRI verified 4 benign-appearing sub-cm (<8 mm short-axis) ext. iliac/obturator nodes (3 left, 1 right \u2014 NOT metastatic!). Flat dark slate-blue ext. iliac vein (#524C6E) medial to red artery; taut ivory-yellow obturator nerve (#E3D29C) diving into fossa.",
+          "retraction_cue": "Sweep sigmoid laterally for left iliac fossa; retract medial umbilical ligament.",
+          "highlight_structures": [
+            "eplnd_zone_left",
+            "eplnd_zone_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "obturator_nerve_left",
+            "obturator_nerve_right",
+            "lymph_node_ext_iliac_left",
+            "lymph_node_ext_iliac_right",
+            "ureter_left",
+            "ureter_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis"
+          ],
+          "opacity_overrides": {
+            "eplnd_zone_left": 0.3,
+            "eplnd_zone_right": 0.3,
+            "bladder_wall": 0.3,
+            "obturator_nerve_left": 1.0,
+            "obturator_nerve_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Verify obturator nerves before clipping",
+            "Note MRI morphology: sub-cm nodes appear benign (do NOT label as metastatic!)"
+          ],
+          "checklist": [
+            "Iliac bifurcation and obturator fossa mapped",
+            "Decision on ePLND guided by Briganti/MSKCC nomogram"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10958886 Fig2-3",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ePLND FOSSA",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "case02_median_lobe_anterior_tumor",
+      "title": "Case 02 Plan: Giant BPH Median Lobe & Anterior GS 4+5",
+      "short_title": "Case 02 Anterior + IPP",
+      "applicable_cases": "picai_11194_1001217",
+      "step_count": 5,
+      "approach": "Standard Anterior RARP (Wide Anterior Excision + Bilateral Full NS + ePLND; Retzius-Sparing CONTRAINDICATED!)",
+      "summary": "Patient-specific 5-step plan for Case 02: 103.6 cc massive BPH with 12.05 cc intravesical median lobe (IPP 17.6 mm, Grade III; UO-L only 0.4 mm from lobe!), PSA 45.7 ng/mL, anterior TZ/AFMS GS 4+5 (ISUP 5) abutting anterior capsule (0.0 mm, 303.8 mm2), DVC (1.68 mm), & bladder wall fold (0.75 mm), while BOTH posterior NVBs (29.5-31.2 mm) & rectum (44.9 mm) are completely safe!",
+      "steps": [
+        {
+          "id": "c02_risk_overview",
+          "order": 1,
+          "title": "Anterior High-Risk & Giant BPH Overview",
+          "robotic_lens": "30\u00b0 down (planning)",
+          "camera_position_mm": [
+            72.0,
+            26.0,
+            74.0
+          ],
+          "camera_target_mm": [
+            2.0,
+            6.0,
+            12.0
+          ],
+          "camera_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_fov_deg": 42,
+          "screen_orientation": {
+            "top": "Superior / Base & IPP",
+            "bottom": "Inferior / Apex",
+            "left": "Posterior / Rectum",
+            "right": "Anterior / Pubis"
+          },
+          "active_dissection_plane": "High-grade anterior risk + posterior safe zone",
+          "surgical_action": "Contrast anterior high-risk GS 4+5 (red wide-excision envelope spanning capsule 0.0 mm, DVC 1.68 mm, bladder wall fold 0.75 mm) against wide posterior clearance (both NVBs 29.5-31.2 mm, rectum 44.9 mm).",
+          "retraction_cue": "Review why Retzius-sparing / Hood-sparing is strictly CONTRAINDICATED.",
+          "highlight_structures": [
+            "index_lesion",
+            "ece_risk_zone",
+            "anterior_excision_zone",
+            "dvc",
+            "detrusor_apron",
+            "bladder_wall",
+            "median_lobe",
+            "ns_plane_left",
+            "ns_plane_right",
+            "nvb_left",
+            "nvb_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "hip_bone_left",
+            "hip_bone_right",
+            "iliac_artery_left",
+            "iliac_artery_right",
+            "iliac_vein_left",
+            "iliac_vein_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "internal_iliac_artery_left",
+            "internal_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right",
+            "internal_iliac_vein_left",
+            "internal_iliac_vein_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.22,
+            "tz_left": 0.28,
+            "tz_right": 0.28,
+            "bladder_wall": 0.3,
+            "anterior_excision_zone": 0.42,
+            "ns_plane_left": 0.42,
+            "ns_plane_right": 0.42,
+            "index_lesion": 1.0,
+            "ece_risk_zone": 0.85
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": true,
+              "position_mm": 4.28
+            },
+            "sagittal": {
+              "visible": true,
+              "position_mm": 2.92
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 24.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": true,
+          "intraoperative_dangers": [
+            "CONTRAINDICATED: Retzius-sparing / Hood-sparing risks catastrophic anterior PSM!",
+            "ISUP 5 (GS 4+5), PSA 45.7 ng/mL \u2014 high nodal/systemic risk requiring bilateral ePLND"
+          ],
+          "checklist": [
+            "Wide anterior excision zone mapped",
+            "Bilateral full intrafascial NS viable posteriorly",
+            "Median lobe IPP flagged before bladder neck step"
+          ],
+          "case_specific_note": "Age 64, PSA 45.7 ng/mL, PSAD 0.44, MRBx GS 4+5 (ISUP 5), 103.6 cc gland, IPP 17.6 mm (Grade III), 6 traced BPH nodules (5.86 cc).",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": false,
+            "lens_angle_badge": "PLANNING \u00b7 HIGH-RISK ANT",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [],
+            "heatmap_channel": "dist_to_index_lesion_mm",
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c02_anterior_wide_dvc",
+          "order": 2,
+          "title": "Wide Anterior Excision & En-Bloc DVC",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            82.0,
+            88.0
+          ],
+          "camera_target_mm": [
+            3.0,
+            4.0,
+            22.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.62,
+            0.78
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Extrafascial anterior plane (excise detrusor apron + DVC en bloc)",
+          "surgical_action": "Note ultra-tight 1.1 mm retropubic depth and 11.2 mm apex-to-pubis under wide 88\u00b0 arch; sacrifice threatened detrusor apron and take anterior periprostatic fat + DVC en bloc over the 32.2 mm (303.8 mm\u00b2) anterior capsule contact zone.",
+          "retraction_cue": "Maintain wide anterior visualization \u2014 do NOT hug the anterior AFMS capsule!",
+          "highlight_structures": [
+            "index_lesion",
+            "ece_risk_zone",
+            "anterior_excision_zone",
+            "detrusor_apron",
+            "dvc",
+            "deep_dorsal_vein",
+            "afms",
+            "bladder_wall",
+            "pubic_symphysis"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "pubic_symphysis": 0.28,
+            "anterior_excision_zone": 0.45,
+            "detrusor_apron": 0.65,
+            "dvc": 0.96,
+            "index_lesion": 1.0,
+            "ece_risk_zone": 0.88,
+            "bladder_wall": 0.34,
+            "afms": 0.65
+          },
+          "slice_planes": {
+            "sagittal": {
+              "visible": true,
+              "position_mm": 2.92
+            },
+            "axial": {
+              "visible": false,
+              "position_mm": 4.28
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 24.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": true,
+          "intraoperative_dangers": [
+            "Anterior bladder wall fold sits only 0.75 mm above tumor pole \u2014 take generous anterior bladder neck cuff!",
+            "DVC sits 1.68 mm from GS 4+5 lesion \u2014 control widely to avoid tumor entry",
+            "Tight 1.1 mm retropubic clearance behind pubic symphysis"
+          ],
+          "checklist": [
+            "Anterior fat + detrusor apron + DVC taken en bloc",
+            "Anterior bladder neck cuff widened past 0.75 mm fold"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step3+6 (anterior wide)",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "pubic_symphysis"
+            ],
+            "heatmap_channel": "dist_to_dvc_mm",
+            "consumable_cues": {},
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c02_median_lobe_ureters",
+          "order": 3,
+          "title": "Median Lobe & Ureteric Orifice Safety",
+          "robotic_lens": "30\u00b0 down (steep intravesical)",
+          "camera_position_mm": [
+            0.0,
+            96.0,
+            64.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            24.0,
+            -12.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.6,
+            0.8
+          ],
+          "camera_fov_deg": 38,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Transvesical median lobe / trigone border",
+          "surgical_action": "Use cranial traction on the median lobe (NOT blind posterior cutting!) after noting the posteriorly deflected Foley path; visualize BOTH ureteric orifices inside the trigone before dissecting the posterior bladder neck off the compressed SVs.",
+          "retraction_cue": "Place a dedicated 4th-arm or V-loc traction stitch on median lobe dome toward pubis.",
+          "highlight_structures": [
+            "median_lobe",
+            "bph_nodules",
+            "foley_catheter",
+            "foley_balloon",
+            "bladder_trigone",
+            "ureteric_orifice_left",
+            "ureteric_orifice_right",
+            "ureter_left",
+            "ureter_right",
+            "bladder_neck",
+            "bladder_wall"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_symphysis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "bladder_wall": 0.22,
+            "bladder_lumen": 0.08,
+            "tz_left": 0.24,
+            "tz_right": 0.24,
+            "median_lobe": 0.98,
+            "bph_nodules": 0.85,
+            "foley_catheter": 0.96,
+            "ureteric_orifice_left": 1.0,
+            "ureteric_orifice_right": 1.0,
+            "bladder_trigone": 0.95
+          },
+          "slice_planes": {
+            "sagittal": {
+              "visible": true,
+              "position_mm": 0.0
+            },
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "CRITICAL: Left ureteric orifice sits only 0.4 mm from the 12.05 cc median lobe (right: 5.9 mm) \u2014 direct injury risk if cutting blindly!",
+            "Foley catheter deflected posteriorly/rightward by giant BPH \u2014 verify intravesical entry"
+          ],
+          "checklist": [
+            "Both ureteric orifices confirmed and kept under continuous vision",
+            "Median lobe retracted anteriorly before posterior BN division",
+            "Compressed bilateral SVs identified cleanly behind retrotrigonal layer"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC10931727 Fig1-2 (median lobe)",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 INTRAVESICAL",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "median_lobe",
+              "foley_catheter"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c02_bilateral_full_ns",
+          "order": 4,
+          "title": "Bilateral Full Intrafascial Nerve Spare",
+          "robotic_lens": "30\u00b0 up (posterior safe zone)",
+          "camera_position_mm": [
+            0.0,
+            78.0,
+            -72.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "camera_up": [
+            0.0,
+            0.65,
+            0.76
+          ],
+          "camera_fov_deg": 40,
+          "screen_orientation": {
+            "top": "Bladder / Retzius Space (12 o'clock)",
+            "bottom": "SV / Denonvilliers' / Rectum (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Bilateral intrafascial Veil planes (safe posterior margin!)",
+          "surgical_action": "With 29.5-31.2 mm distance to both NVBs and 44.9 mm to rectum, safely perform full bilateral intrafascial nerve sparing along prostatic_fascia_left/right with athermal pedicle clips \u2014 balancing cancer control anteriorly with potency preservation posteriorly.",
+          "retraction_cue": "Lift giant 103.6 cc gland sharply anteriorly to expose deep compressed SV space.",
+          "highlight_structures": [
+            "nvb_left",
+            "nvb_right",
+            "prostatic_fascia_left",
+            "prostatic_fascia_right",
+            "ns_plane_left",
+            "ns_plane_right",
+            "clip_markers_left",
+            "clip_markers_right",
+            "denonvilliers_fascia",
+            "retrotrigonal_fascia",
+            "rectal_wall",
+            "seminal_vesicle_left",
+            "seminal_vesicle_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pubic_bone_left",
+            "pubic_bone_right"
+          ],
+          "opacity_overrides": {
+            "prostatic_capsule": 0.24,
+            "ns_plane_left": 0.44,
+            "ns_plane_right": 0.44,
+            "prostatic_fascia_left": 0.36,
+            "prostatic_fascia_right": 0.36,
+            "clip_markers_left": 1.0,
+            "clip_markers_right": 1.0,
+            "denonvilliers_fascia": 0.44,
+            "rectal_wall": 0.26
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": true,
+          "intraoperative_dangers": [
+            "Massive 103.6 cc gland requires wider contralateral retraction without tearing pedicles",
+            "Confirm zero posterior capsular lesions before intrafascial release"
+          ],
+          "checklist": [
+            "Both NVBs preserved intrafascially base-to-apex",
+            "Athermal clips applied bilaterally",
+            "Rectum safely 44.9 mm from index tumor"
+          ],
+          "case_specific_note": null,
+          "video_ref": "Posterior bilateral intrafascial safe view",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-UP \u00b7 POSTERIOR SAFE",
+            "firefly_icg_recommended": false,
+            "clip_plane": null,
+            "retracted_structures": [
+              "rectal_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "clip_hex": "#7C5CFF"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        },
+        {
+          "id": "c02_apex_reconstruct_eplnd",
+          "order": 5,
+          "title": "Reconstruction, Short MUL & Mandatory ePLND",
+          "robotic_lens": "30\u00b0 down",
+          "camera_position_mm": [
+            0.0,
+            96.0,
+            68.0
+          ],
+          "camera_target_mm": [
+            0.0,
+            -8.0,
+            2.0
+          ],
+          "camera_up": [
+            0.0,
+            -0.52,
+            0.85
+          ],
+          "camera_fov_deg": 42,
+          "screen_orientation": {
+            "top": "Anterior / Pubis (12 o'clock)",
+            "bottom": "Posterior / Bladder Neck (6 o'clock)",
+            "left": "Patient Left (9 o'clock)",
+            "right": "Patient Right (3 o'clock)"
+          },
+          "active_dissection_plane": "Tennis-racket BN reconstruction + Rocco + ISUP 5 bilateral ePLND",
+          "surgical_action": "Preserve every mm of shorter 12.6 mm membranous urethra; narrow wide post-median-lobe bladder neck defect (tennis-racket / anterior fishmouth) keeping ureteric orifices clear, place Rocco stitch, complete VUA, and perform mandatory ISUP 5 bilateral ePLND.",
+          "retraction_cue": "Confirm ureteric patency (or place temporary double-J stents if orifices sit near closure).",
+          "highlight_structures": [
+            "rocco_suture_guides",
+            "anastomosis_ring",
+            "membranous_urethra",
+            "external_urethral_sphincter",
+            "ureteric_orifice_left",
+            "ureteric_orifice_right",
+            "foley_catheter",
+            "eplnd_zone_left",
+            "eplnd_zone_right",
+            "obturator_nerve_left",
+            "obturator_nerve_right",
+            "external_iliac_artery_left",
+            "external_iliac_artery_right",
+            "external_iliac_vein_left",
+            "external_iliac_vein_right"
+          ],
+          "hide_structures": [
+            "rectus_abdominis",
+            "pz_left",
+            "pz_right",
+            "tz_left",
+            "tz_right",
+            "cz_left",
+            "cz_right",
+            "afms",
+            "prostatic_capsule",
+            "index_lesion",
+            "ece_risk_zone",
+            "median_lobe",
+            "bph_nodules"
+          ],
+          "opacity_overrides": {
+            "rocco_suture_guides": 1.0,
+            "anastomosis_ring": 0.96,
+            "bladder_wall": 0.34,
+            "eplnd_zone_left": 0.28,
+            "eplnd_zone_right": 0.28,
+            "obturator_nerve_left": 1.0,
+            "obturator_nerve_right": 1.0,
+            "ureteric_orifice_left": 1.0,
+            "ureteric_orifice_right": 1.0
+          },
+          "slice_planes": {
+            "axial": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "sagittal": {
+              "visible": false,
+              "position_mm": 0.0
+            },
+            "coronal": {
+              "visible": false,
+              "position_mm": 0.0
+            }
+          },
+          "clipping": {
+            "enabled": false,
+            "axis": "x",
+            "position_mm": 0.0,
+            "keep_negative": true
+          },
+          "show_distance_vectors": false,
+          "intraoperative_dangers": [
+            "Shorter MUL (12.6 mm) raises baseline incontinence risk \u2014 cold sharp apical division critical",
+            "Keep reconstructed bladder neck sutures well away from ureteric orifices",
+            "Mandatory ePLND for ISUP 5 / PSA 45.7 \u2014 protect bilateral obturator nerves & iliac veins"
+          ],
+          "checklist": [
+            "Tennis-racket BN reconstruction clear of ureteric orifices",
+            "Rocco stitch & watertight anastomosis over 18Fr Foley",
+            "Full bilateral ePLND completed (obturator/ext/int iliac)"
+          ],
+          "case_specific_note": null,
+          "video_ref": "PMC6071518 Step7 + PMC10958886 Fig2",
+          "step_mode_hints": {
+            "endoscopic_mode_recommended": true,
+            "lens_angle_badge": "30\u00b0-DOWN \u00b7 ANTERIOR",
+            "firefly_icg_recommended": true,
+            "clip_plane": null,
+            "retracted_structures": [
+              "bladder_wall"
+            ],
+            "heatmap_channel": null,
+            "consumable_cues": {
+              "suture_hex": "#2B95B8",
+              "foley_hex": "#DDD0A8"
+            },
+            "retzius_sparing_contraindicated_if_anterior_risk": false
+          }
+        }
+      ]
+    }
+  ],
+  "video_references": {
+    "field_report": "data/rarp_video_ref/rarp_video_field_report.md",
+    "sources": [
+      {
+        "id": "PMC6071518",
+        "citation": "Ahlering TE et al., J Endourol. 2018 (Steps 2,3,5,6,7 HD MP4)",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC10776665",
+        "citation": "Sci Rep. 2024 \u2014 EPF preservation & pre-anastomosis map",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC10954873",
+        "citation": "World J Urol. 2024 \u2014 Modified Retzius-sparing RARP Fig 1A-C",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC10931727",
+        "citation": "J Clin Med. 2024 \u2014 Retrotrigonal layer / posterior BN / Foley",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC10958886",
+        "citation": "BMC Urol. 2024 \u2014 Antegrade & retrograde ePLND Fig 1-3",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC11628903",
+        "citation": "BJUI. 2024 \u2014 Complete urethral preservation + Firefly ICG",
+        "license": "CC-BY 4.0"
+      },
+      {
+        "id": "PMC5161016",
+        "citation": "Investig Clin Urol. 2016 \u2014 4-step BN / retrotrigonal fascia",
+        "license": "CC-BY-NC 4.0"
+      }
+    ]
+  },
+  "endoscopic_visual_mode": {
+    "description": "Optional da Vinci intraoperative look inspired by PMC6071518 / PMC11628903.",
+    "on_axis_headlight_intensity": 1.35,
+    "corner_vignette_strength": 0.35,
+    "wet_roughness_range": [
+      0.15,
+      0.28
+    ],
+    "firefly_icg_optional": {
+      "highlight_hex": "#38E05C",
+      "targets": [
+        "vascular_pedicle_left_artery",
+        "vascular_pedicle_right_artery",
+        "external_iliac_artery_left",
+        "external_iliac_artery_right",
+        "iliac_artery_left",
+        "iliac_artery_right",
+        "membranous_urethra"
+      ],
+      "background_desaturate": 0.85
+    },
+    "consumable_palette": {
+      "foley_latex": "#DDD0A8",
+      "vloc_barbed_suture_teal": "#2B95B8",
+      "vloc_alternative_purple": "#5A4699",
+      "arcus_tendineus_white_line": "#E8DED4",
+      "obturator_nerve_ivory": "#E3D29C",
+      "epf_ivory": "#E8DED4",
+      "periprostatic_fat_amber": "#D99A4E",
+      "levator_terracotta": "#A84A38",
+      "fossa_wet_burgundy": "#6B1919",
+      "ext_iliac_vein_slate_under_co2": "#524C6E",
+      "hemolok_clip_gold": "#D4AF37",
+      "hemolok_clip_purple": "#7C5CFF",
+      "firefly_icg_green": "#38E05C"
+    }
+  }
+}

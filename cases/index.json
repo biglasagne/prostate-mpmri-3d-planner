@@ -4,15 +4,15 @@
   "cases": [
     {
       "id": "picai_11465_1001489",
-      "title": "Case 01 — Right Posterolateral PZ (RP GS 3+4)",
-      "subtitle": "PI-CAI · 57.4 cc · 3-Plane T2W/ADC/HBV · Wide Pelvis FOV",
+      "title": "Case 01 \u2014 Right Posterolateral PZ (RP GS 3+4)",
+      "subtitle": "PI-CAI \u00b7 57.4 cc \u00b7 3-Plane T2W/ADC/HBV \u00b7 Wide Pelvis FOV",
       "manifest_url": "./cases/picai_11465_1001489/manifest.json",
       "is_hero": true
     },
     {
       "id": "picai_11194_1001217",
-      "title": "Case 02 — Anterior TZ/AFMS & Large BPH (GS 4+5)",
-      "subtitle": "PI-CAI · 103.6 cc · Intravesical Median Lobe · 0.30 mm T2W",
+      "title": "Case 02 \u2014 Anterior TZ/AFMS & Large BPH (GS 4+5)",
+      "subtitle": "PI-CAI \u00b7 103.6 cc \u00b7 Intravesical Median Lobe \u00b7 0.30 mm T2W",
       "manifest_url": "./cases/picai_11194_1001217/manifest.json",
       "is_hero": false
     }

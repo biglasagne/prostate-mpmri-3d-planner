@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "case_id": "picai_11194_1001217",
   "prostate": {
     "total_volume_cc": 103.57,
@@ -29,7 +29,7 @@
       ],
       "pirads_score": null,
       "gleason_grade": "4+5 (ISUP 5, MRBx)",
-      "capsule_contact_length_mm": 34.5,
+      "capsule_contact_length_mm": 32.2,
       "ece_risk_level": "high"
     }
   ],
@@ -42,6 +42,135 @@
       "true_conjugate_mm": null,
       "retropubic_depth_mm": 1.1,
       "notes": "Null fields indicate bony landmarks outside the 192x192 mm axial MRI FOV (lateral ischial spines and sacral promontory cropped)."
+    },
+    "ipp_mm": 17.6,
+    "ipp_grade": "III (severe, >10 mm)",
+    "bladder_base_reference_y_mm": 18.0,
+    "median_lobe_volume_cc": 12.05,
+    "ureteric_orifice_to_median_lobe_mm": {
+      "left": 0.4,
+      "right": 5.9,
+      "warning": "Left ureteric orifice lies close to the superior-posterior margin of the giant intravesical median lobe; identify both orifices before dividing posterior bladder neck!"
+    },
+    "mul_risk_tier": "intermediate",
+    "bph_nodule_count": 6,
+    "bph_nodules": [
+      {
+        "nodule_id": 1,
+        "name": "Left-posterior basal/median-lobe dominant nodule (IPP driver)",
+        "center_mm": [
+          7.5,
+          24.5,
+          1.5
+        ],
+        "max_diameter_mm": 16.4,
+        "volume_cc": 1.67
+      },
+      {
+        "nodule_id": 2,
+        "name": "Right-central midgland whorled nodule",
+        "center_mm": [
+          -8.0,
+          0.0,
+          -1.5
+        ],
+        "max_diameter_mm": 14.4,
+        "volume_cc": 1.21
+      },
+      {
+        "nodule_id": 3,
+        "name": "Left-anterior midgland nodule (just behind ISUP 5 tumor)",
+        "center_mm": [
+          7.5,
+          5.0,
+          8.0
+        ],
+        "max_diameter_mm": 13.2,
+        "volume_cc": 0.86
+      },
+      {
+        "nodule_id": 4,
+        "name": "Right-anterior midgland nodule",
+        "center_mm": [
+          -12.0,
+          2.0,
+          11.0
+        ],
+        "max_diameter_mm": 12.4,
+        "volume_cc": 0.76
+      },
+      {
+        "nodule_id": 5,
+        "name": "Left-posterior mid-base organized nodule",
+        "center_mm": [
+          11.5,
+          13.5,
+          -6.0
+        ],
+        "max_diameter_mm": 12.0,
+        "volume_cc": 0.7
+      },
+      {
+        "nodule_id": 6,
+        "name": "Right-posterior lower midgland nodule",
+        "center_mm": [
+          -8.0,
+          -7.0,
+          -8.5
+        ],
+        "max_diameter_mm": 10.8,
+        "volume_cc": 0.61
+      }
+    ],
+    "anterior_tumor_interface": {
+      "capsule_distance_mm": 0.0,
+      "capsule_contact_area_mm2": 303.8,
+      "capsule_contact_span_mm": 32.2,
+      "dvc_distance_mm": 1.68,
+      "capsule_to_dvc_distance_mm": 0.0,
+      "anterior_bladder_fold_distance_mm": 0.75,
+      "capsule_to_bladder_wall_distance_mm": 0.0,
+      "native_03mm_findings": "Verified on native 0.300 mm axial & 0.56 mm sagittal T2W: erased-charcoal GS 4+5 tumor flattens/replaces anterior AFMS directly behind DVC (tumor->DVC 1.68 mm; capsule->DVC flush 0.0 mm). Overhanging anterior detrusor fold approaches within 0.75 mm of the superior tumor pole (y=+14..+16 mm) across a hairline prevesical cleft, without frank intraluminal bladder tumor nodule. Detrusor apron ('Hood') is TUMOR-THREATENED."
+    },
+    "eplnd_landmarks": {
+      "bifurcation_in_fov": false,
+      "ext_iliac_nodes_seen": 0,
+      "morphology_note": "No enlarged pelvic lymphadenopathy (>=8 mm short axis) within 192x192 mm FOV. Common/internal iliac bifurcation lies superior to y=+46 mm.",
+      "eplnd_indication_note": "High-risk ISUP 5 / PSA 45.7 strongly favors bilateral ePLND template planning (bounded by external iliac vein/artery & obturator nerve; internal iliac station superior to MRI FOV).",
+      "obturator_nerve_to_oi_mm": 0.2
+    },
+    "retzius_sparing_note": {
+      "candidate": false,
+      "reason": "NOT recommended for anterior Retzius-sparing / Hood-sparing approach: high-risk ISUP 5 anterior TZ/AFMS tumor abuts the anterior capsule (0.0 mm) directly behind DVC/detrusor apron (1.68 mm), and the 17.6 mm Grade III intravesical median lobe requires clear anterior bladder-neck visualization to protect bilateral ureteric orifices (L=0.4 mm!) and achieve negative anterior margins."
+    },
+    "working_space_pelvimetry": {
+      "pelvic_inlet_ap_mm": null,
+      "interischial_tuberosity_mm": null,
+      "pubic_arch_angle_deg": 88.0,
+      "retropubic_depth_mm": 1.1,
+      "inter_obturator_width_mm": 56.2,
+      "inter_levator_apical_width_mm": 22.7,
+      "symphysis_to_rectum_ap_mm": 37.6,
+      "prostate_to_pelvis_ratio": 1.09,
+      "subpubic_overhang_note": "Tight anterior retropubic working space (1.1 mm depth) driven by massive 103.6 cc BPH gland (RL 61.5 mm vs inter-OI 56.2 mm, ratio 1.09)."
+    },
+    "periprostatic_fat_thickness_mm": {
+      "anterior": 1.1,
+      "posterior": 0.8,
+      "right_lateral": 0.0,
+      "left_lateral": 0.0
+    },
+    "capsular_contact_mm": 32.2,
+    "median_lobe_to_ureteric_orifice_mm": {
+      "left": 0.4,
+      "right": 5.9,
+      "warning": "Left ureteric orifice lies 0.4 mm from the superior-posterior margin of the giant intravesical median lobe; identify both orifices before dividing posterior bladder neck!"
+    },
+    "nerve_sparing_plan": {
+      "left": "intrafascial",
+      "right": "intrafascial",
+      "anterior_dvc": "wide_excision",
+      "rationale": "Wide posterior clearance (NVB-L 31.2 mm, NVB-R 29.9 mm) supports bilateral intrafascial posterior nerve sparing, paired with wide anterior excision encompassing the threatened detrusor apron / DVC over the ISUP 5 anterior tumor."
     }
   },
   "margin_distances": [
@@ -560,5 +689,6 @@
         "watertight": true
       }
     ]
-  }
+  },
+  "capsule_heatmap_file": "./capsule_heatmap.json"
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "case_id": "picai_11465_1001489",
   "title": "Case 01 \u2014 Right Posterolateral PZ Lesion (RP GS 3+4)",
   "subtitle": "PI-CAI \u00b7 3-Plane T2W / ADC / HBV \u00b7 Full Pelvis FOV \u00b7 Expert Lesion GT",
@@ -14,7 +14,7 @@
     "disclaimer": "Anonymized public mpMRI \u2014 Research & visualization prototype, not for clinical use."
   },
   "clinical_notes": {
-    "summary": "65yo male, PSA 6.4 ng/mL, radical prostatectomy confirmed GS 3+4 (ISUP 2) right midgland posterolateral peripheral zone tumor abutting the right capsule/NVB. Full wide pelvic FOV captures bladder, lobulated bilateral seminal vesicles, vas ampullae, rectum/anal canal, membranous urethra, penile bulb/crura, pelvic floor, pubic symphysis/arch, iliac vessels, and hips. No enlarged pelvic lymphadenopathy within native MRI FOV (small benign-appearing sub-cm ovals near external iliac veins on y=+40..+46 mm). Note: EPI DWI/lesion mask corrected by verified rigid translation (+3.5 mm L, -1.0 mm P_obl) to match T2W anatomy; out-WG right-lateral tumor portion is genuinely diffusion-restricted (T2=44, ADC=81, HBV=255), while a small 152-vox medial TZ finger (ADC=154) likely reflects oblique-slice partial volume near a BPH nodule.",
+    "summary": "65yo male, PSA 6.4 ng/mL (prostate 57.44 cc), RP-confirmed GS 3+4 (ISUP 2) right midgland posterolateral PZ tumor (1.10 cc, 20.3 mm / 171 mm\u00b2 capsular contact, 3.95 mm from right NVB, 29.7 mm from left NVB). Minimal IPP (2.6 mm), 5 real TZ BPH nodules (1.99 cc voxel / 1.92 cc mesh), favorable MUL (14.7 mm). Full wide pelvis FOV shows bladder, lobulated SVs, vas ampullae, rectum/anal canal, pubic symphysis/arch (71.1\u00b0), external iliac vessels, and 4 benign-appearing sub-cm (<8 mm) obturator/external iliac nodes (no pathologically enlarged lymphadenopathy). EPI DWI/lesion corrected (+3.5 mm L, -1.0 mm P_obl).",
     "pirads_score": null,
     "index_lesion_location": "Right posterolateral peripheral zone, midgland (7:30-9:00)",
     "psa_ng_ml": 6.4,
@@ -103,7 +103,9 @@
   "assets": {
     "model_glb": "./model.glb",
     "metrics_json": "./metrics.json",
-    "hero_series_id": "t2w_fused"
+    "hero_series_id": "t2w_fused",
+    "capsule_heatmap": "./capsule_heatmap.json",
+    "workflows_url": "../workflows.json"
   },
   "series": [
     {
@@ -4816,6 +4818,2147 @@
       "clinical_relations": [
         "rectal_wall",
         "anal_canal"
+      ]
+    },
+    {
+      "id": "bph_nodules",
+      "label": "BPH Hyperplastic Nodules",
+      "abbrev": "BPH",
+      "group": "prostate_zonal",
+      "side": "bilateral",
+      "mask_id": null,
+      "mesh_node_name": "bph_nodules",
+      "provenance": "MRI-Seg",
+      "provenance_note": "5 real encapsulated TZ BPH nodules manually traced on native 0.306-0.393 mm T2W (standalone mesh; TZ label intact).",
+      "manual_refined": true,
+      "default_visible": false,
+      "default_opacity": 0.9,
+      "color_hex": "#E8D0A8",
+      "material_profile": {
+        "albedo_hex": "#E8D0A8",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "clearcoat": 0.48,
+        "clearcoat_roughness": 0.24,
+        "sheen": 0.14,
+        "sheen_roughness": 0.56,
+        "sheen_color_hex": "#F7EAD0",
+        "subsurface_weight": 0.26,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "nodular_gland",
+        "bump_strength": 0.28,
+        "texture_scale": 5.5
+      },
+      "volume_cc": 1.924,
+      "bbox_mm": {
+        "min": [
+          -13.44,
+          -9.6,
+          -8.8
+        ],
+        "max": [
+          13.6,
+          11.58,
+          12.0
+        ]
+      },
+      "centroid_mm": [
+        0.9,
+        -0.03,
+        0.76
+      ],
+      "pin_anchor_mm": [
+        0.9,
+        -0.03,
+        0.76
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Patient-specific T2-encapsulated transition-zone hyperplastic nodules manually traced from high-resolution axial/coronal T2W. Clarifies true nodular adenomatous planes vs suspicious TZ tumor foci during cutaway review.",
+      "clinical_relations": [
+        "tz_left",
+        "tz_right",
+        "prostatic_urethra",
+        "median_lobe",
+        "index_lesion"
+      ]
+    },
+    {
+      "id": "lymph_node_ext_iliac_left",
+      "label": "External Iliac Lymph Node(s) (Left)",
+      "abbrev": "LN-EI-L",
+      "group": "bony_pelvis",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "lymph_node_ext_iliac_left",
+      "provenance": "MRI-Seg",
+      "provenance_note": "3 benign-appearing sub-cm (<8 mm short-axis) left obturator/external iliac nodes verified on native HBV+T2W (no lymphadenopathy; L_ext_iliac_3 sits near oblique slab border z=40.5 mm).",
+      "manual_refined": true,
+      "default_visible": true,
+      "default_opacity": 0.96,
+      "color_hex": "#7FB362",
+      "material_profile": {
+        "albedo_hex": "#7FB362",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.52,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.16,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#BCDEA8",
+        "subsurface_weight": 0.22,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "lobulated_gland",
+        "bump_strength": 0.18,
+        "texture_scale": 8.0
+      },
+      "volume_cc": 0.276,
+      "bbox_mm": {
+        "min": [
+          41.6,
+          41.63,
+          15.2
+        ],
+        "max": [
+          57.57,
+          70.33,
+          48.0
+        ]
+      },
+      "centroid_mm": [
+        48.54,
+        56.05,
+        30.58
+      ],
+      "pin_anchor_mm": [
+        48.54,
+        56.05,
+        30.58
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Included ONLY when discrete left external iliac node(s) are genuinely visible on this patient's mpMRI. Record short-axis diameter and benign vs suspicious morphology honestly \u2014 never fabricate lymphadenopathy.",
+      "clinical_relations": [
+        "external_iliac_vein_left",
+        "external_iliac_artery_left",
+        "eplnd_zone_left",
+        "pelvic_lymph_nodes"
+      ]
+    },
+    {
+      "id": "lymph_node_ext_iliac_right",
+      "label": "External Iliac Lymph Node(s) (Right)",
+      "abbrev": "LN-EI-R",
+      "group": "bony_pelvis",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "lymph_node_ext_iliac_right",
+      "provenance": "MRI-Seg",
+      "provenance_note": "1 benign-appearing sub-cm (<8 mm short-axis) right obturator/external iliac node verified on native HBV+T2W (no lymphadenopathy).",
+      "manual_refined": true,
+      "default_visible": true,
+      "default_opacity": 0.96,
+      "color_hex": "#74A858",
+      "material_profile": {
+        "albedo_hex": "#74A858",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.52,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.16,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#B2D49E",
+        "subsurface_weight": 0.22,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "lobulated_gland",
+        "bump_strength": 0.18,
+        "texture_scale": 8.0
+      },
+      "volume_cc": 0.144,
+      "bbox_mm": {
+        "min": [
+          -51.2,
+          41.67,
+          18.4
+        ],
+        "max": [
+          -45.6,
+          49.6,
+          24.8
+        ]
+      },
+      "centroid_mm": [
+        -48.32,
+        45.79,
+        21.67
+      ],
+      "pin_anchor_mm": [
+        -48.32,
+        45.79,
+        21.67
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Included ONLY when discrete right external iliac node(s) are genuinely visible on this patient's mpMRI. Clearly distinguish sub-cm benign-appearing nodes from enlarged suspicious nodes.",
+      "clinical_relations": [
+        "external_iliac_vein_right",
+        "external_iliac_artery_right",
+        "eplnd_zone_right",
+        "pelvic_lymph_nodes"
+      ]
+    },
+    {
+      "id": "prostatic_fascia_left",
+      "label": "Prostatic Fascia / Veil Plane (Left)",
+      "abbrev": "PF-L",
+      "group": "neurovascular_fascial",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "prostatic_fascia_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (prostatic_fascia_left).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.28,
+      "color_hex": "#E4EFE8",
+      "material_profile": {
+        "albedo_hex": "#E4EFE8",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.44,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.36,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#FFFFFF",
+        "subsurface_weight": 0.06,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.1,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          8.14,
+          -18.0,
+          -19.85
+        ],
+        "max": [
+          28.83,
+          11.6,
+          14.29
+        ]
+      },
+      "centroid_mm": [
+        19.76,
+        -2.33,
+        -3.47
+      ],
+      "pin_anchor_mm": [
+        19.76,
+        -2.33,
+        -3.47
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Inner periprostatic fascia directly hugging the left prostatic capsule ('Veil of Aphrodite' intrafascial boundary). Dissecting medial to this layer preserves maximal left cavernous nerve fibers when oncologically safe.",
+      "clinical_relations": [
+        "prostatic_capsule",
+        "nvb_left",
+        "levator_fascia_left",
+        "ns_plane_left"
+      ]
+    },
+    {
+      "id": "prostatic_fascia_right",
+      "label": "Prostatic Fascia / Veil Plane (Right)",
+      "abbrev": "PF-R",
+      "group": "neurovascular_fascial",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "prostatic_fascia_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (prostatic_fascia_right).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.28,
+      "color_hex": "#DBE6DF",
+      "material_profile": {
+        "albedo_hex": "#DBE6DF",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.44,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.36,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#F6FCF8",
+        "subsurface_weight": 0.06,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.1,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -29.8,
+          -18.0,
+          -19.07
+        ],
+        "max": [
+          -9.62,
+          11.6,
+          13.69
+        ]
+      },
+      "centroid_mm": [
+        -19.79,
+        -2.28,
+        -3.9
+      ],
+      "pin_anchor_mm": [
+        -19.79,
+        -2.28,
+        -3.9
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Inner periprostatic fascia along the right capsule defining the intrafascial nerve-sparing dissection plane. Avoided on the ipsilateral side whenever a posterolateral PZ tumor abuts or threatens the capsule.",
+      "clinical_relations": [
+        "prostatic_capsule",
+        "nvb_right",
+        "levator_fascia_right",
+        "ns_plane_right"
+      ]
+    },
+    {
+      "id": "levator_fascia_left",
+      "label": "Levator Fascia (Left)",
+      "abbrev": "LF-L",
+      "group": "neurovascular_fascial",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "levator_fascia_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (levator_fascia_left).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.26,
+      "color_hex": "#C9D3DC",
+      "material_profile": {
+        "albedo_hex": "#C9D3DC",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "clearcoat": 0.36,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.34,
+        "sheen_roughness": 0.46,
+        "sheen_color_hex": "#EEF4FA",
+        "subsurface_weight": 0.06,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.14,
+        "texture_scale": 7.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          8.3,
+          -18.0,
+          -21.79
+        ],
+        "max": [
+          30.75,
+          11.6,
+          14.77
+        ]
+      },
+      "centroid_mm": [
+        21.46,
+        -2.38,
+        -5.09
+      ],
+      "pin_anchor_mm": [
+        21.46,
+        -2.38,
+        -5.09
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Outer layer of the lateral pelvic fascia lining the medial surface of the left levator ani. Dissecting between prostatic fascia and levator fascia is the interfascial plane; outside levator fascia is extrafascial (wide excision).",
+      "clinical_relations": [
+        "levator_ani_left",
+        "prostatic_fascia_left",
+        "nvb_left",
+        "endopelvic_fascia_left"
+      ]
+    },
+    {
+      "id": "levator_fascia_right",
+      "label": "Levator Fascia (Right)",
+      "abbrev": "LF-R",
+      "group": "neurovascular_fascial",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "levator_fascia_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (levator_fascia_right).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.26,
+      "color_hex": "#C0CAD3",
+      "material_profile": {
+        "albedo_hex": "#C0CAD3",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "clearcoat": 0.36,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.34,
+        "sheen_roughness": 0.46,
+        "sheen_color_hex": "#E6ECF2",
+        "subsurface_weight": 0.06,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.14,
+        "texture_scale": 7.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -31.84,
+          -18.0,
+          -21.19
+        ],
+        "max": [
+          -9.1,
+          11.6,
+          13.76
+        ]
+      },
+      "centroid_mm": [
+        -21.46,
+        -2.34,
+        -5.36
+      ],
+      "pin_anchor_mm": [
+        -21.46,
+        -2.34,
+        -5.36
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Outer fascial layer covering the right levator ani muscle. Defines the safe wider interfascial or extrafascial resection plane when right posterolateral capsular contact raises ECE risk.",
+      "clinical_relations": [
+        "levator_ani_right",
+        "prostatic_fascia_right",
+        "nvb_right",
+        "endopelvic_fascia_right"
+      ]
+    },
+    {
+      "id": "retrotrigonal_fascia",
+      "label": "Retrotrigonal (Vesicoprostatic) Layer",
+      "abbrev": "RTF",
+      "group": "neurovascular_fascial",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "retrotrigonal_fascia",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (retrotrigonal_fascia).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.36,
+      "color_hex": "#D4CFC8",
+      "material_profile": {
+        "albedo_hex": "#D4CFC8",
+        "roughness": 0.38,
+        "metallic": 0.0,
+        "clearcoat": 0.34,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.3,
+        "sheen_roughness": 0.46,
+        "sheen_color_hex": "#F4F0EC",
+        "subsurface_weight": 0.06,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.16,
+        "texture_scale": 7.5
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -14.0,
+          15.0,
+          -6.94
+        ],
+        "max": [
+          14.0,
+          20.5,
+          4.5
+        ]
+      },
+      "centroid_mm": [
+        0.0,
+        17.75,
+        -1.06
+      ],
+      "pin_anchor_mm": [
+        0.0,
+        17.75,
+        -1.06
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Distinct vertical fibromuscular curtain encountered directly after posterior bladder neck transection; dividing this 'curtain' cleanly unveils the bilateral vasa deferentia and seminal vesicles without entering the bladder wall.",
+      "clinical_relations": [
+        "bladder_neck",
+        "bladder_trigone",
+        "vas_deferens_left",
+        "vas_deferens_right",
+        "seminal_vesicle_left",
+        "seminal_vesicle_right"
+      ]
+    },
+    {
+      "id": "detrusor_apron",
+      "label": "Detrusor Apron (Hood / Pubovesical Fibers)",
+      "abbrev": "DA",
+      "group": "neurovascular_fascial",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "detrusor_apron",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (detrusor_apron).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.42,
+      "color_hex": "#C98476",
+      "material_profile": {
+        "albedo_hex": "#C98476",
+        "roughness": 0.42,
+        "metallic": 0.0,
+        "clearcoat": 0.38,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.22,
+        "sheen_roughness": 0.52,
+        "sheen_color_hex": "#EBB8AC",
+        "subsurface_weight": 0.18,
+        "transmission": 0.0,
+        "ior": 1.41,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "trabeculated_muscle",
+        "bump_strength": 0.24,
+        "texture_scale": 5.5
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -14.03,
+          -18.8,
+          11.7
+        ],
+        "max": [
+          14.17,
+          14.0,
+          24.5
+        ]
+      },
+      "centroid_mm": [
+        0.09,
+        -1.59,
+        19.42
+      ],
+      "pin_anchor_mm": [
+        0.09,
+        -1.59,
+        19.42
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Anterior longitudinal detrusor extension draping over the DVC and puboprostatic ligaments toward the pubis. Preserved in 'Hood' / Retzius-sparing RARP for early continence, but MUST be excised widely if threatened by anterior tumor.",
+      "clinical_relations": [
+        "bladder_wall",
+        "dvc",
+        "afms",
+        "puboprostatic_ligament_left",
+        "puboprostatic_ligament_right",
+        "anterior_excision_zone"
+      ]
+    },
+    {
+      "id": "rectovesical_pouch",
+      "label": "Rectovesical Pouch (Peritoneal Line)",
+      "abbrev": "RVP",
+      "group": "neurovascular_fascial",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "rectovesical_pouch",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (rectovesical_pouch).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.32,
+      "color_hex": "#DFC4C8",
+      "material_profile": {
+        "albedo_hex": "#DFC4C8",
+        "roughness": 0.26,
+        "metallic": 0.0,
+        "clearcoat": 0.52,
+        "clearcoat_roughness": 0.2,
+        "sheen": 0.36,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#FFF2F4",
+        "subsurface_weight": 0.1,
+        "transmission": 0.0,
+        "ior": 1.42,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.08,
+        "texture_scale": 6.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -20.0,
+          30.04,
+          -20.0
+        ],
+        "max": [
+          20.0,
+          40.3,
+          -4.0
+        ]
+      },
+      "centroid_mm": [
+        0.0,
+        33.97,
+        -12.0
+      ],
+      "pin_anchor_mm": [
+        0.0,
+        33.97,
+        -12.0
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Peritoneal reflection between posterior bladder base/seminal vesicles and anterior rectum. Opening line for Retzius-sparing (Bocciardi) RARP and posterior-first Montsouris seminal vesicle mobilization.",
+      "clinical_relations": [
+        "rectal_wall",
+        "bladder_wall",
+        "seminal_vesicle_left",
+        "seminal_vesicle_right",
+        "denonvilliers_fascia"
+      ]
+    },
+    {
+      "id": "eplnd_zone_left",
+      "label": "ePLND Template Envelope (Left)",
+      "abbrev": "ePLND-L",
+      "group": "surgical_overlays",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "eplnd_zone_left",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (eplnd_zone_left).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.24,
+      "color_hex": "#60A5FA",
+      "material_profile": {
+        "albedo_hex": "#60A5FA",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "clearcoat": 0.34,
+        "clearcoat_roughness": 0.28,
+        "sheen": 0.32,
+        "sheen_roughness": 0.46,
+        "sheen_color_hex": "#BFDBFE",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.42,
+        "emissive_hex": "#1D4ED8",
+        "emissive_intensity": 0.14,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "planning_envelope",
+        "bump_strength": 0.05,
+        "texture_scale": 5.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          36.0,
+          18.0,
+          16.0
+        ],
+        "max": [
+          54.0,
+          56.0,
+          56.0
+        ]
+      },
+      "centroid_mm": [
+        44.67,
+        37.0,
+        36.33
+      ],
+      "pin_anchor_mm": [
+        44.67,
+        37.0,
+        36.33
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Translucent left extended pelvic lymph node dissection template bounded laterally by external iliac artery, medially by internal iliac/ureter, inferiorly by obturator internus/nerve, and distally by pubic bone/node of Cloquet.",
+      "clinical_relations": [
+        "external_iliac_artery_left",
+        "external_iliac_vein_left",
+        "internal_iliac_artery_left",
+        "obturator_nerve_left",
+        "lymph_node_ext_iliac_left"
+      ]
+    },
+    {
+      "id": "eplnd_zone_right",
+      "label": "ePLND Template Envelope (Right)",
+      "abbrev": "ePLND-R",
+      "group": "surgical_overlays",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "eplnd_zone_right",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (eplnd_zone_right).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.24,
+      "color_hex": "#4B91E8",
+      "material_profile": {
+        "albedo_hex": "#4B91E8",
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "clearcoat": 0.34,
+        "clearcoat_roughness": 0.28,
+        "sheen": 0.32,
+        "sheen_roughness": 0.46,
+        "sheen_color_hex": "#B2D2FC",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.42,
+        "emissive_hex": "#1E40AF",
+        "emissive_intensity": 0.14,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "planning_envelope",
+        "bump_strength": 0.05,
+        "texture_scale": 5.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -54.0,
+          18.0,
+          16.0
+        ],
+        "max": [
+          -36.0,
+          56.0,
+          56.0
+        ]
+      },
+      "centroid_mm": [
+        -44.67,
+        37.0,
+        36.33
+      ],
+      "pin_anchor_mm": [
+        -44.67,
+        37.0,
+        36.33
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Translucent right extended pelvic lymph node dissection envelope framing the obturator, external iliac, and internal iliac nodal clearance zone while flagging the obturator nerve and iliac veins.",
+      "clinical_relations": [
+        "external_iliac_artery_right",
+        "external_iliac_vein_right",
+        "internal_iliac_artery_right",
+        "obturator_nerve_right",
+        "lymph_node_ext_iliac_right"
+      ]
+    },
+    {
+      "id": "ns_plane_left",
+      "label": "Nerve-Sparing Grade Plane (Left)",
+      "abbrev": "NS-L",
+      "group": "surgical_overlays",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "ns_plane_left",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (ns_plane_left).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.44,
+      "color_hex": "#22C55E",
+      "material_profile": {
+        "albedo_hex": "#22C55E",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.42,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.3,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#86EFAC",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": "#15803D",
+        "emissive_intensity": 0.2,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "planning_envelope",
+        "bump_strength": 0.06,
+        "texture_scale": 6.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          6.41,
+          -17.2,
+          -19.9
+        ],
+        "max": [
+          29.75,
+          10.8,
+          -1.57
+        ]
+      },
+      "centroid_mm": [
+        18.05,
+        -2.1,
+        -12.58
+      ],
+      "pin_anchor_mm": [
+        18.05,
+        -2.1,
+        -12.58
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Color-coded left nerve-sparing dissection recommendation: green (#22C55E) = intrafascial full spare, amber (#F59E0B) = interfascial/partial spare, red (#EF4444) = extrafascial/wide excision. Per-case manifest.json overrides color_hex.",
+      "clinical_relations": [
+        "nvb_left",
+        "prostatic_fascia_left",
+        "levator_fascia_left",
+        "index_lesion"
+      ]
+    },
+    {
+      "id": "ns_plane_right",
+      "label": "Nerve-Sparing Grade Plane (Right)",
+      "abbrev": "NS-R",
+      "group": "surgical_overlays",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "ns_plane_right",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative surface anchored to patient MRI capsule/pelvic landmarks (ns_plane_right).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.44,
+      "color_hex": "#F59E0B",
+      "material_profile": {
+        "albedo_hex": "#F59E0B",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.42,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.3,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#FDE68A",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.43,
+        "emissive_hex": "#B45309",
+        "emissive_intensity": 0.2,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "planning_envelope",
+        "bump_strength": 0.06,
+        "texture_scale": 6.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -33.09,
+          -17.2,
+          -21.49
+        ],
+        "max": [
+          -8.26,
+          10.8,
+          -2.31
+        ]
+      },
+      "centroid_mm": [
+        -20.51,
+        -2.05,
+        -14.27
+      ],
+      "pin_anchor_mm": [
+        -20.51,
+        -2.05,
+        -14.27
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Color-coded right nerve-sparing dissection recommendation: green (#22C55E) = intrafascial full spare, amber (#F59E0B) = interfascial/partial spare, red (#EF4444) = extrafascial/wide excision. Per-case manifest.json overrides color_hex.",
+      "clinical_relations": [
+        "nvb_right",
+        "prostatic_fascia_right",
+        "levator_fascia_right",
+        "index_lesion",
+        "ece_risk_zone"
+      ]
+    },
+    {
+      "id": "arcus_tendineus_left",
+      "label": "Arcus Tendineus (Left White Line)",
+      "abbrev": "ATFP-L",
+      "group": "neurovascular_fascial",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "arcus_tendineus_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (arcus_tendineus_left).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 0.92,
+      "color_hex": "#ECEAE0",
+      "material_profile": {
+        "albedo_hex": "#ECEAE0",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.38,
+        "clearcoat_roughness": 0.24,
+        "sheen": 0.28,
+        "sheen_roughness": 0.44,
+        "sheen_color_hex": "#FFFFFF",
+        "subsurface_weight": 0.08,
+        "transmission": 0.0,
+        "ior": 1.44,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.18,
+        "texture_scale": 9.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          12.0,
+          -21.0,
+          -6.0
+        ],
+        "max": [
+          34.0,
+          14.0,
+          20.0
+        ]
+      },
+      "centroid_mm": [
+        25.18,
+        -5.34,
+        6.76
+      ],
+      "pin_anchor_mm": [
+        25.18,
+        -5.34,
+        6.76
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Classic pearlescent 'white line' condensation where the left endopelvic fascia joins the levator ani and obturator internus. Exact incision landmark during Step 2 of standard anterior RARP.",
+      "clinical_relations": [
+        "endopelvic_fascia_left",
+        "levator_ani_left",
+        "obturator_internus_left",
+        "puboprostatic_ligament_left"
+      ]
+    },
+    {
+      "id": "arcus_tendineus_right",
+      "label": "Arcus Tendineus (Right White Line)",
+      "abbrev": "ATFP-R",
+      "group": "neurovascular_fascial",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "arcus_tendineus_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (arcus_tendineus_right).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 0.92,
+      "color_hex": "#E4E2D8",
+      "material_profile": {
+        "albedo_hex": "#E4E2D8",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.38,
+        "clearcoat_roughness": 0.24,
+        "sheen": 0.28,
+        "sheen_roughness": 0.44,
+        "sheen_color_hex": "#FAF8F2",
+        "subsurface_weight": 0.08,
+        "transmission": 0.0,
+        "ior": 1.44,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "fibrous_fascia",
+        "bump_strength": 0.18,
+        "texture_scale": 9.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -34.0,
+          -21.0,
+          -6.0
+        ],
+        "max": [
+          -12.0,
+          14.0,
+          20.0
+        ]
+      },
+      "centroid_mm": [
+        -25.18,
+        -5.34,
+        6.76
+      ],
+      "pin_anchor_mm": [
+        -25.18,
+        -5.34,
+        6.76
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Right fascial thickening ('white line') anchoring the right endopelvic fascia to the lateral pelvic sidewall. Incised cleanly along its medial avascular edge to drop the levator fibers off the prostate.",
+      "clinical_relations": [
+        "endopelvic_fascia_right",
+        "levator_ani_right",
+        "obturator_internus_right",
+        "puboprostatic_ligament_right"
+      ]
+    },
+    {
+      "id": "ureter_left",
+      "label": "Distal Pelvic Ureter (Left)",
+      "abbrev": "Ur-L",
+      "group": "urinary_adnexa",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "ureter_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (ureter_left).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 0.95,
+      "color_hex": "#E8BE88",
+      "material_profile": {
+        "albedo_hex": "#E8BE88",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.6,
+        "clearcoat_roughness": 0.18,
+        "sheen": 0.16,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#F9E0B8",
+        "subsurface_weight": 0.24,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "urethral_urothelium",
+        "bump_strength": 0.12,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          12.5,
+          23.0,
+          -2.5
+        ],
+        "max": [
+          34.5,
+          48.0,
+          8.8
+        ]
+      },
+      "centroid_mm": [
+        24.31,
+        34.19,
+        1.86
+      ],
+      "pin_anchor_mm": [
+        24.31,
+        34.19,
+        1.86
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Left distal pelvic ureter coursing anteromedially over the iliac bifurcation toward the left trigone corner. At risk during wide posterior bladder neck resection, left SV dissection, and left ePLND.",
+      "clinical_relations": [
+        "ureteric_orifice_left",
+        "bladder_wall",
+        "seminal_vesicle_left",
+        "iliac_artery_left",
+        "eplnd_zone_left"
+      ]
+    },
+    {
+      "id": "ureter_right",
+      "label": "Distal Pelvic Ureter (Right)",
+      "abbrev": "Ur-R",
+      "group": "urinary_adnexa",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "ureter_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (ureter_right).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 0.95,
+      "color_hex": "#DFB47E",
+      "material_profile": {
+        "albedo_hex": "#DFB47E",
+        "roughness": 0.3,
+        "metallic": 0.0,
+        "clearcoat": 0.6,
+        "clearcoat_roughness": 0.18,
+        "sheen": 0.16,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#F4D6AC",
+        "subsurface_weight": 0.24,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "urethral_urothelium",
+        "bump_strength": 0.12,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -33.5,
+          23.0,
+          -2.5
+        ],
+        "max": [
+          -11.5,
+          48.0,
+          8.8
+        ]
+      },
+      "centroid_mm": [
+        -23.31,
+        34.19,
+        1.86
+      ],
+      "pin_anchor_mm": [
+        -23.31,
+        34.19,
+        1.86
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Right distal pelvic ureter crossing superior to the right SV tip to enter the bladder trigone. Careful identification prevents thermal injury or kinking during median lobe resection and right ePLND.",
+      "clinical_relations": [
+        "ureteric_orifice_right",
+        "bladder_wall",
+        "seminal_vesicle_right",
+        "iliac_artery_right",
+        "eplnd_zone_right"
+      ]
+    },
+    {
+      "id": "obturator_nerve_left",
+      "label": "Obturator Nerve (Left)",
+      "abbrev": "ON-L",
+      "group": "neurovascular_fascial",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "obturator_nerve_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (obturator_nerve_left).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 1.0,
+      "color_hex": "#F5DA60",
+      "material_profile": {
+        "albedo_hex": "#F5DA60",
+        "roughness": 0.28,
+        "metallic": 0.0,
+        "clearcoat": 0.34,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.24,
+        "sheen_roughness": 0.44,
+        "sheen_color_hex": "#FFF5B8",
+        "subsurface_weight": 0.12,
+        "transmission": 0.0,
+        "ior": 1.42,
+        "emissive_hex": "#8F7814",
+        "emissive_intensity": 0.08,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "nerve_fascicle",
+        "bump_strength": 0.22,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          35.0,
+          -3.5,
+          15.7
+        ],
+        "max": [
+          43.5,
+          42.0,
+          35.0
+        ]
+      },
+      "centroid_mm": [
+        39.24,
+        17.03,
+        21.83
+      ],
+      "pin_anchor_mm": [
+        39.24,
+        17.03,
+        21.83
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Pure motor-sensory somatic nerve traversing the floor of the left obturator fossa beneath the external iliac vein. Critical ePLND avoidance structure \u2014 transection or thermal injury causes left thigh adduction weakness.",
+      "clinical_relations": [
+        "obturator_vessels_left",
+        "obturator_internus_left",
+        "external_iliac_vein_left",
+        "eplnd_zone_left"
+      ]
+    },
+    {
+      "id": "obturator_nerve_right",
+      "label": "Obturator Nerve (Right)",
+      "abbrev": "ON-R",
+      "group": "neurovascular_fascial",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "obturator_nerve_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (obturator_nerve_right).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 1.0,
+      "color_hex": "#EED052",
+      "material_profile": {
+        "albedo_hex": "#EED052",
+        "roughness": 0.28,
+        "metallic": 0.0,
+        "clearcoat": 0.34,
+        "clearcoat_roughness": 0.22,
+        "sheen": 0.24,
+        "sheen_roughness": 0.44,
+        "sheen_color_hex": "#FCF0A8",
+        "subsurface_weight": 0.12,
+        "transmission": 0.0,
+        "ior": 1.42,
+        "emissive_hex": "#887010",
+        "emissive_intensity": 0.08,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "nerve_fascicle",
+        "bump_strength": 0.22,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -43.5,
+          -3.5,
+          15.7
+        ],
+        "max": [
+          -35.0,
+          42.0,
+          35.0
+        ]
+      },
+      "centroid_mm": [
+        -39.24,
+        17.03,
+        21.83
+      ],
+      "pin_anchor_mm": [
+        -39.24,
+        17.03,
+        21.83
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Right obturator nerve running along the floor of the right obturator lymphadenectomy packet toward the obturator canal. Visualized clearly before applying clips or bipolar energy during right ePLND.",
+      "clinical_relations": [
+        "obturator_vessels_right",
+        "obturator_internus_right",
+        "external_iliac_vein_right",
+        "eplnd_zone_right"
+      ]
+    },
+    {
+      "id": "deep_dorsal_vein",
+      "label": "Deep Dorsal Vein (Subpubic Tributary)",
+      "abbrev": "DDV",
+      "group": "neurovascular_fascial",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "deep_dorsal_vein",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (deep_dorsal_vein).",
+      "manual_refined": false,
+      "default_visible": true,
+      "default_opacity": 0.94,
+      "color_hex": "#2E4F8C",
+      "material_profile": {
+        "albedo_hex": "#2E4F8C",
+        "roughness": 0.2,
+        "metallic": 0.0,
+        "clearcoat": 0.8,
+        "clearcoat_roughness": 0.11,
+        "sheen": 0.14,
+        "sheen_roughness": 0.44,
+        "sheen_color_hex": "#749BE0",
+        "subsurface_weight": 0.14,
+        "transmission": 0.0,
+        "ior": 1.4,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "venous",
+        "bump_strength": 0.16,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          0.0,
+          -37.0,
+          16.15
+        ],
+        "max": [
+          0.0,
+          -19.0,
+          32.0
+        ]
+      },
+      "centroid_mm": [
+        0.0,
+        -29.41,
+        22.21
+      ],
+      "pin_anchor_mm": [
+        0.0,
+        -29.41,
+        22.21
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Central venous trunk passing beneath the pubic symphysis directly into Santorini's plexus (DVC). Major high-flow venous source controlled prior to anterior apical division.",
+      "clinical_relations": [
+        "dvc",
+        "pubic_symphysis",
+        "external_urethral_sphincter",
+        "bulbar_urethra"
+      ]
+    },
+    {
+      "id": "puboperinealis_left",
+      "label": "Puboperinealis Muscle (Left)",
+      "abbrev": "PP-L",
+      "group": "pelvic_floor_bowel",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "puboperinealis_left",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (puboperinealis_left).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.72,
+      "color_hex": "#B4484B",
+      "material_profile": {
+        "albedo_hex": "#B4484B",
+        "roughness": 0.46,
+        "metallic": 0.0,
+        "clearcoat": 0.3,
+        "clearcoat_roughness": 0.3,
+        "sheen": 0.26,
+        "sheen_roughness": 0.52,
+        "sheen_color_hex": "#DF8B8E",
+        "subsurface_weight": 0.18,
+        "transmission": 0.0,
+        "ior": 1.41,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "striated_muscle",
+        "bump_strength": 0.28,
+        "texture_scale": 7.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          3.8,
+          -33.5,
+          -10.0
+        ],
+        "max": [
+          8.03,
+          -23.0,
+          18.0
+        ]
+      },
+      "centroid_mm": [
+        6.7,
+        -28.8,
+        3.96
+      ],
+      "pin_anchor_mm": [
+        6.7,
+        -28.8,
+        3.96
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Medialmost anteromedial fibers of the left levator ani forming the 'quick-stop' dynamic sling hugging the membranous urethra and rhabdosphincter just posterior to the pubic arch.",
+      "clinical_relations": [
+        "levator_ani_left",
+        "membranous_urethra",
+        "external_urethral_sphincter",
+        "pubic_bone_left"
+      ]
+    },
+    {
+      "id": "puboperinealis_right",
+      "label": "Puboperinealis Muscle (Right)",
+      "abbrev": "PP-R",
+      "group": "pelvic_floor_bowel",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "puboperinealis_right",
+      "provenance": "MRI-Guided",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (puboperinealis_right).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.72,
+      "color_hex": "#AA4245",
+      "material_profile": {
+        "albedo_hex": "#AA4245",
+        "roughness": 0.46,
+        "metallic": 0.0,
+        "clearcoat": 0.3,
+        "clearcoat_roughness": 0.3,
+        "sheen": 0.26,
+        "sheen_roughness": 0.52,
+        "sheen_color_hex": "#D68284",
+        "subsurface_weight": 0.18,
+        "transmission": 0.0,
+        "ior": 1.41,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "striated_muscle",
+        "bump_strength": 0.28,
+        "texture_scale": 7.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -8.03,
+          -33.5,
+          -10.0
+        ],
+        "max": [
+          -3.8,
+          -23.0,
+          18.0
+        ]
+      },
+      "centroid_mm": [
+        -6.7,
+        -28.8,
+        3.96
+      ],
+      "pin_anchor_mm": [
+        -6.7,
+        -28.8,
+        3.96
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Right anteromedial levator sling fibers cradling the right lateral margin of the membranous urethra; careful apical preservation supports rapid postoperative continence recovery.",
+      "clinical_relations": [
+        "levator_ani_right",
+        "membranous_urethra",
+        "external_urethral_sphincter",
+        "pubic_bone_right"
+      ]
+    },
+    {
+      "id": "foley_catheter",
+      "label": "Foley Catheter (18Fr Planning Guide)",
+      "abbrev": "Foley",
+      "group": "surgical_overlays",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "foley_catheter",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (foley_catheter).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.9,
+      "color_hex": "#E6B84C",
+      "material_profile": {
+        "albedo_hex": "#E6B84C",
+        "roughness": 0.26,
+        "metallic": 0.0,
+        "clearcoat": 0.65,
+        "clearcoat_roughness": 0.16,
+        "sheen": 0.08,
+        "sheen_roughness": 0.45,
+        "sheen_color_hex": "#FFE6A0",
+        "subsurface_weight": 0.1,
+        "transmission": 0.0,
+        "ior": 1.46,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "surgical_silicone",
+        "bump_strength": 0.04,
+        "texture_scale": 8.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -0.05,
+          -52.0,
+          -1.43
+        ],
+        "max": [
+          0.8,
+          29.0,
+          24.0
+        ]
+      },
+      "centroid_mm": [
+        0.16,
+        -13.19,
+        8.09
+      ],
+      "pin_anchor_mm": [
+        0.13,
+        -15.27,
+        7.45
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Virtual 18Fr catheter centerline threaded through bulbar/membranous/prostatic urethra into the bladder (deflected posteriorly around any BPH median lobe). Replicates the tactile/visual traction cue used during bladder neck entry and apical division.",
+      "clinical_relations": [
+        "prostatic_urethra",
+        "membranous_urethra",
+        "bulbar_urethra",
+        "bladder_neck",
+        "foley_balloon",
+        "median_lobe"
+      ]
+    },
+    {
+      "id": "anastomosis_ring",
+      "label": "Vesicourethral Anastomosis Target",
+      "abbrev": "VUA",
+      "group": "surgical_overlays",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "anastomosis_ring",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "V4 intraoperative curve anchored to patient MRI landmarks (anastomosis_ring).",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.88,
+      "color_hex": "#2DD4BF",
+      "material_profile": {
+        "albedo_hex": "#2DD4BF",
+        "roughness": 0.26,
+        "metallic": 0.0,
+        "clearcoat": 0.58,
+        "clearcoat_roughness": 0.16,
+        "sheen": 0.14,
+        "sheen_roughness": 0.4,
+        "sheen_color_hex": "#99F6E4",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.46,
+        "emissive_hex": "#0F766E",
+        "emissive_intensity": 0.18,
+        "double_sided": true,
+        "depth_write": false,
+        "micro_texture": "surgical_suture",
+        "bump_strength": 0.1,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -5.4,
+          -24.2,
+          -1.0
+        ],
+        "max": [
+          5.8,
+          -23.4,
+          9.4
+        ]
+      },
+      "centroid_mm": [
+        0.42,
+        -23.8,
+        4.2
+      ],
+      "pin_anchor_mm": [
+        0.42,
+        -23.8,
+        4.2
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Target apposition ring marking where the reconstructed bladder neck joins the transected membranous urethral stump (Van Velthoven running anastomosis). Larger BPH median-lobe defects may require tennis-racket narrowing.",
+      "clinical_relations": [
+        "membranous_urethra",
+        "bladder_neck",
+        "external_urethral_sphincter",
+        "rocco_suture_guides"
+      ]
+    },
+    {
+      "id": "prostatic_utricle",
+      "label": "Prostatic Utricle",
+      "abbrev": "Utr",
+      "group": "prostate_zonal",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "prostatic_utricle",
+      "provenance": "MRI-Guided",
+      "provenance_note": "Vestigial midline utricle pit at verumontanum crest.",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.94,
+      "color_hex": "#F0C6C0",
+      "material_profile": {
+        "albedo_hex": "#F0C6C0",
+        "roughness": 0.24,
+        "metallic": 0.0,
+        "clearcoat": 0.68,
+        "clearcoat_roughness": 0.15,
+        "sheen": 0.16,
+        "sheen_roughness": 0.48,
+        "sheen_color_hex": "#FFE6E2",
+        "subsurface_weight": 0.28,
+        "transmission": 0.0,
+        "ior": 1.39,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "mucosa",
+        "bump_strength": 0.08,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          0.2,
+          -3.2,
+          -3.8
+        ],
+        "max": [
+          0.2,
+          -3.2,
+          -3.8
+        ]
+      },
+      "centroid_mm": [
+        0.2,
+        -3.2,
+        -3.8
+      ],
+      "pin_anchor_mm": [
+        0.2,
+        -3.2,
+        -3.8
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Tiny midline blind-ending diverticulum opening at the summit of the verumontanum between the two ejaculatory ducts; fine anatomical landmark during midline sagittal cutaway review.",
+      "clinical_relations": [
+        "verumontanum",
+        "ejaculatory_duct_left",
+        "ejaculatory_duct_right",
+        "prostatic_urethra"
+      ]
+    },
+    {
+      "id": "foley_balloon",
+      "label": "Foley Balloon (Intravesical Anchor)",
+      "abbrev": "F-Bal",
+      "group": "surgical_overlays",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "foley_balloon",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "Virtual 10 cc Foley balloon seated at bladder base/internal meatus.",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.68,
+      "color_hex": "#F2CF6E",
+      "material_profile": {
+        "albedo_hex": "#F2CF6E",
+        "roughness": 0.18,
+        "metallic": 0.0,
+        "clearcoat": 0.78,
+        "clearcoat_roughness": 0.1,
+        "sheen": 0.04,
+        "sheen_roughness": 0.4,
+        "sheen_color_hex": "#FFF4C8",
+        "subsurface_weight": 0.08,
+        "transmission": 0.25,
+        "ior": 1.44,
+        "emissive_hex": null,
+        "emissive_intensity": 0.0,
+        "double_sided": false,
+        "depth_write": false,
+        "micro_texture": "surgical_silicone",
+        "bump_strength": 0.02,
+        "texture_scale": 4.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -7.0,
+          22.0,
+          14.7
+        ],
+        "max": [
+          8.6,
+          37.6,
+          30.3
+        ]
+      },
+      "centroid_mm": [
+        0.8,
+        29.8,
+        22.5
+      ],
+      "pin_anchor_mm": [
+        0.8,
+        29.8,
+        22.5
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Simulated 10 mL balloon seated at the internal urethral meatus. Intraoperative gentle cranial/anterior tug visually tents the true bladder neck boundary \u2014 especially crucial when an enlarged median lobe distorts anatomy.",
+      "clinical_relations": [
+        "foley_catheter",
+        "bladder_neck",
+        "bladder_lumen",
+        "median_lobe"
+      ]
+    },
+    {
+      "id": "clip_markers_left",
+      "label": "Pedicle Clip Targets (Left Hem-o-lok)",
+      "abbrev": "Clip-L",
+      "group": "surgical_overlays",
+      "side": "left",
+      "mask_id": null,
+      "mesh_node_name": "clip_markers_left",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "Suggested athermal Hem-o-lok clip targets along left prostatic pedicle.",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 1.0,
+      "color_hex": "#7C5CFF",
+      "material_profile": {
+        "albedo_hex": "#7C5CFF",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.4,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.08,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#C4B5FF",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.5,
+        "emissive_hex": "#5032CC",
+        "emissive_intensity": 0.16,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "surgical_polymer",
+        "bump_strength": 0.06,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          27.03,
+          14.85,
+          -3.99
+        ],
+        "max": [
+          40.01,
+          21.48,
+          6.3
+        ]
+      },
+      "centroid_mm": [
+        33.58,
+        17.98,
+        0.78
+      ],
+      "pin_anchor_mm": [
+        33.58,
+        17.98,
+        0.78
+      ],
+      "pin_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Proposed athermal Hem-o-lok clip locations across the left prostatic arterial/venous pedicles, placed medial to the left NVB to prevent thermal neuropraxia.",
+      "clinical_relations": [
+        "vascular_pedicle_left_artery",
+        "vascular_pedicle_left_vein",
+        "nvb_left"
+      ]
+    },
+    {
+      "id": "clip_markers_right",
+      "label": "Pedicle Clip Targets (Right Hem-o-lok)",
+      "abbrev": "Clip-R",
+      "group": "surgical_overlays",
+      "side": "right",
+      "mask_id": null,
+      "mesh_node_name": "clip_markers_right",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "Suggested athermal Hem-o-lok clip targets along right prostatic pedicle.",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 1.0,
+      "color_hex": "#6C4CEB",
+      "material_profile": {
+        "albedo_hex": "#6C4CEB",
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "clearcoat": 0.4,
+        "clearcoat_roughness": 0.26,
+        "sheen": 0.08,
+        "sheen_roughness": 0.5,
+        "sheen_color_hex": "#B8A6FF",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.5,
+        "emissive_hex": "#4224BA",
+        "emissive_intensity": 0.16,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "surgical_polymer",
+        "bump_strength": 0.06,
+        "texture_scale": 10.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -40.01,
+          14.85,
+          -3.99
+        ],
+        "max": [
+          -27.03,
+          21.48,
+          6.3
+        ]
+      },
+      "centroid_mm": [
+        -33.58,
+        17.98,
+        0.78
+      ],
+      "pin_anchor_mm": [
+        -33.58,
+        17.98,
+        0.78
+      ],
+      "pin_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Proposed athermal clip positions on the right prostatic pedicles (shifted slightly more posterolaterally if an interfascial/wide right release is planned for right PZ capsular contact).",
+      "clinical_relations": [
+        "vascular_pedicle_right_artery",
+        "vascular_pedicle_right_vein",
+        "nvb_right"
+      ]
+    },
+    {
+      "id": "rocco_suture_guides",
+      "label": "Rocco Stitch Reconstruction Guides",
+      "abbrev": "Rocco",
+      "group": "surgical_overlays",
+      "side": "midline",
+      "mask_id": null,
+      "mesh_node_name": "rocco_suture_guides",
+      "provenance": "Planning-Overlay",
+      "provenance_note": "Posterior musculofascial reconstruction (Rocco stitch) suture vectors.",
+      "manual_refined": false,
+      "default_visible": false,
+      "default_opacity": 0.94,
+      "color_hex": "#38BDF8",
+      "material_profile": {
+        "albedo_hex": "#38BDF8",
+        "roughness": 0.28,
+        "metallic": 0.0,
+        "clearcoat": 0.52,
+        "clearcoat_roughness": 0.18,
+        "sheen": 0.16,
+        "sheen_roughness": 0.42,
+        "sheen_color_hex": "#BAE6FD",
+        "subsurface_weight": 0.0,
+        "transmission": 0.0,
+        "ior": 1.48,
+        "emissive_hex": "#0284C7",
+        "emissive_intensity": 0.18,
+        "double_sided": false,
+        "depth_write": true,
+        "micro_texture": "surgical_suture",
+        "bump_strength": 0.18,
+        "texture_scale": 12.0
+      },
+      "volume_cc": null,
+      "bbox_mm": {
+        "min": [
+          -5.5,
+          -24.0,
+          -14.0
+        ],
+        "max": [
+          5.5,
+          17.5,
+          4.2
+        ]
+      },
+      "centroid_mm": [
+        0.0,
+        -7.56,
+        -6.58
+      ],
+      "pin_anchor_mm": [
+        0.0,
+        -7.56,
+        -6.58
+      ],
+      "pin_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tumor_distance_mm": null,
+      "surgical_relevance": "Posterior musculofascial reconstruction suture vectors approximating Denonvilliers' fascia / posterior bladder neck to the median fibrous raphe posterior to the rhabdosphincter \u2014 reduces tension on the anastomosis and supports early continence.",
+      "clinical_relations": [
+        "denonvilliers_fascia",
+        "bladder_neck",
+        "external_urethral_sphincter",
+        "anastomosis_ring"
       ]
     }
   ],

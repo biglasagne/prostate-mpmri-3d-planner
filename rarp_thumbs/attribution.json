@@ -1,0 +1,201 @@
+{
+  "license_summary": "Strictly CC-BY 4.0 open-access peer-reviewed surgical imagery (zero NC / NC-ND / paywalled assets).",
+  "thumbs": {
+    "epf_arcus": {
+      "file": "epf_arcus.jpg",
+      "width": 540,
+      "height": 358,
+      "bytes": 35976,
+      "jpeg_quality": 82,
+      "title": "Endopelvic Fascia & Arcus Tendineus",
+      "step_tags": [
+        "endopelvic_fascia",
+        "arcus_tendineus"
+      ],
+      "source": "Ahlering TE et al., J Endourol 2018 (PMC6071518, Step 2, t=00:46)",
+      "pmcid": "PMC6071518",
+      "doi": "10.1089/end.2017.0723",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Anterior",
+      "caption": "Pearly ivory endopelvic fascia incised along the arcus tendineus ('white line'), separating prostate from striated levator ani muscle."
+    },
+    "bladder_neck": {
+      "file": "bladder_neck.jpg",
+      "width": 540,
+      "height": 358,
+      "bytes": 36851,
+      "jpeg_quality": 82,
+      "title": "Anterior Bladder Neck Transection",
+      "step_tags": [
+        "bladder_neck",
+        "anterior_bn"
+      ],
+      "source": "Ahlering TE et al., J Endourol 2018 (PMC6071518, Step 3, t=00:35)",
+      "pmcid": "PMC6071518",
+      "doi": "10.1089/end.2017.0723",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Anterior",
+      "caption": "Anterior detrusor fibers divided with golden-brown cautery plane, exposing the prostatovesical junction and urethral lumen."
+    },
+    "posterior_bn_retrotrigonal": {
+      "file": "posterior_bn_retrotrigonal.jpg",
+      "width": 540,
+      "height": 457,
+      "bytes": 49915,
+      "jpeg_quality": 76,
+      "title": "Retrotrigonal Layer & Posterior Bladder Neck",
+      "step_tags": [
+        "retrotrigonal_fascia",
+        "posterior_bn",
+        "sv_vas"
+      ],
+      "source": "J Clin Med 2024;13(5):1258 (PMC10931727, Fig. 1B)",
+      "pmcid": "PMC10931727",
+      "doi": "10.3390/jcm13051258",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Posterior",
+      "caption": "Yellow arrowheads trace the pearly retrotrigonal fascia overlying coiled seminal vesicles (SV) during posterior bladder-neck preservation."
+    },
+    "pedicles_nvb": {
+      "file": "pedicles_nvb.jpg",
+      "width": 540,
+      "height": 358,
+      "bytes": 32250,
+      "jpeg_quality": 82,
+      "title": "Neurovascular Bundle & Vascular Pedicles",
+      "step_tags": [
+        "nvb_sparing",
+        "prostatic_pedicles",
+        "veil_of_aphrodite"
+      ],
+      "source": "Ahlering TE et al., J Endourol 2018 (PMC6071518, Step 5, t=00:56)",
+      "pmcid": "PMC6071518",
+      "doi": "10.1089/end.2017.0723",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Lateral Oblique",
+      "caption": "Athermal interfascial/intrafascial dissection peeling glistening neurovascular fascial fibers away from the posterolateral prostatic capsule."
+    },
+    "apical_dvc_mul": {
+      "file": "apical_dvc_mul.jpg",
+      "width": 540,
+      "height": 380,
+      "bytes": 39556,
+      "jpeg_quality": 78,
+      "title": "Apical Dissection, DVC & Membranous Urethra",
+      "step_tags": [
+        "apical_dvc",
+        "mul_preservation",
+        "puboprostatic"
+      ],
+      "source": "Sci Rep 2024 (PMC10776665, Fig. 1a)",
+      "pmcid": "PMC10776665",
+      "doi": "10.1038/s41598-024-51598-3",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "0\u00b0 / 30\u00b0-down \u00b7 Apical Macro",
+      "caption": "Pre-anastomosis view preserving puboprostatic ligaments (PPL), endopelvic fascia (EPF), levator ani (LA), and maximal membranous urethra (MU)."
+    },
+    "rocco_vua": {
+      "file": "rocco_vua.jpg",
+      "width": 540,
+      "height": 358,
+      "bytes": 38737,
+      "jpeg_quality": 82,
+      "title": "Rocco Stitch & Running VUA (3-0 V-Loc)",
+      "step_tags": [
+        "rocco_stitch",
+        "vesicourethral_anastomosis"
+      ],
+      "source": "Ahlering TE et al., J Endourol 2018 (PMC6071518, Step 7, t=00:51)",
+      "pmcid": "PMC6071518",
+      "doi": "10.1089/end.2017.0723",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Post-Resection Fossa",
+      "caption": "Classic V-shaped prostatic fossa: ligated DVC/pubic arch at 12:00, striated levator beds at 9/3, open bladder neck at 6:00, teal-blue 3-0 V-Loc running suture."
+    },
+    "retzius_sparing": {
+      "file": "retzius_sparing.jpg",
+      "width": 480,
+      "height": 375,
+      "bytes": 39165,
+      "jpeg_quality": 82,
+      "title": "Retzius-Sparing Lateral/Anterior Plane (AP-Flipped)",
+      "step_tags": [
+        "retzius_sparing",
+        "posterior_approach"
+      ],
+      "source": "World J Urol 2024 (PMC10954873, Fig. 1B)",
+      "pmcid": "PMC10954873",
+      "doi": "10.1007/s00345-024-04807-7",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-up \u00b7 Posterior (AP Flipped)",
+      "caption": "Flipped Retzius-sparing console orientation: Bladder/Retzius space at 12 o'clock, prostate & NVB below, intact endopelvic fascia & levator ani laterally."
+    },
+    "eplnd_antegrade": {
+      "file": "eplnd_antegrade.jpg",
+      "width": 540,
+      "height": 406,
+      "bytes": 41441,
+      "jpeg_quality": 78,
+      "title": "ePLND Corridor: Iliac Vessels & Obturator Nerve",
+      "step_tags": [
+        "eplnd",
+        "obturator_nerve",
+        "iliac_vessels"
+      ],
+      "source": "BMC Urol 2024 (PMC10958886, Fig. 2C)",
+      "pmcid": "PMC10958886",
+      "doi": "10.1186/s12894-024-01448-1",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Iliac Fossa",
+      "caption": "Exposed pelvic lymph-node dissection corridor: pubic bone superiorly, flat blue iliac vein medial to bright red iliac artery, taut obturator nerve diving into fossa."
+    },
+    "firefly_icg": {
+      "file": "firefly_icg.jpg",
+      "width": 480,
+      "height": 364,
+      "bytes": 34510,
+      "jpeg_quality": 82,
+      "title": "Firefly ICG Fluorescence Perfusion Check",
+      "step_tags": [
+        "firefly_icg",
+        "urethral_preservation"
+      ],
+      "source": "BJUI 2024 (PMC11628903, Fig. 2F)",
+      "pmcid": "PMC11628903",
+      "doi": "10.1111/bju.16508",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "Firefly NIR \u00b7 Perfusion Mode",
+      "caption": "Near-infrared Firefly ICG fluorescence confirming vivid neon-green perfusion of the preserved bladder neck and urethral stump over dark monochrome tissue."
+    },
+    "median_lobe_bn": {
+      "file": "median_lobe_bn.jpg",
+      "width": 540,
+      "height": 449,
+      "bytes": 47069,
+      "jpeg_quality": 76,
+      "title": "Bladder Neck & Foley Catheter Traction",
+      "step_tags": [
+        "median_lobe",
+        "foley_traction",
+        "bladder_neck_recon"
+      ],
+      "source": "J Clin Med 2024;13(5):1258 (PMC10931727, Fig. 1F)",
+      "pmcid": "PMC10931727",
+      "doi": "10.3390/jcm13051258",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "lens": "30\u00b0-down \u00b7 Bladder Base",
+      "caption": "Cream-colored Foley catheter visible at the opened bladder neck (BN) separating prostate (Pr, 12 o'clock) from bladder trigone (Bl, 6 o'clock) before retrotrigonal release."
+    }
+  },
+  "total_bytes": 395470
+}

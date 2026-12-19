@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "case_id": "picai_11465_1001489",
   "prostate": {
     "total_volume_cc": 57.44,
@@ -42,6 +42,56 @@
       "true_conjugate_mm": null,
       "retropubic_depth_mm": 10.1,
       "notes": "Null fields lie outside canonical native MRI FOV."
+    },
+    "ipp_mm": 2.6,
+    "ipp_grade": "Grade I (minimal, <5 mm)",
+    "mul_risk_tier": "favorable",
+    "capsular_contact_mm": 20.3,
+    "capsular_contact_area_mm2": 170.6,
+    "capsular_contact_arc_deg": 40.7,
+    "lesion_distance_to_apex_mm": 15.8,
+    "lesion_distance_to_base_mm": 21.5,
+    "median_lobe_to_ureteric_orifice_mm": {
+      "left": null,
+      "right": null,
+      "note": "No significant intravesical median lobe (minimal 2.6 mm IPP); UO clear of bladder neck."
+    },
+    "bph_nodules": {
+      "count": 5,
+      "total_volume_cc": 1.99
+    },
+    "periprostatic_fat_thickness_mm": {
+      "anterior": 0.0,
+      "posterior": 0.4,
+      "right_lateral": 1.0,
+      "left_lateral": 0.4,
+      "note": "anterior=0.0 mm reflects normal direct AFMS-to-DVC abutment (NOT tumor contact; index_lesion lies >18 mm clear of anterior AFMS/detrusor apron)."
+    },
+    "working_space_pelvimetry": {
+      "pelvic_inlet_ap_mm": null,
+      "interischial_tuberosity_mm": 75.4,
+      "inter_obturator_mm": 73.6,
+      "inter_levator_mm": 15.2,
+      "prostate_to_pelvis_ratio": 0.78,
+      "subpubic_overhang_note": "Standard male subpubic arch (71.1 deg) with favorable retropubic clearance (apex-to-pubis 20.0 mm, retropubic depth 10.1 mm)."
+    },
+    "eplnd_landmarks": {
+      "bifurcation_in_fov": false,
+      "ext_iliac_nodes_seen": 4,
+      "ext_iliac_nodes_left": 3,
+      "ext_iliac_nodes_right": 1,
+      "morphology_note": "4 benign-appearing sub-cm (<8 mm short axis) external iliac / obturator ovals visible on native HBV + T2W; NO pathologically enlarged lymphadenopathy (>=8 mm). Note: superior-most L_ext_iliac_3 sits near the native oblique slab border (z=40.5 mm).",
+      "eplnd_indication_note": "In-FOV iliac vessels represent external iliac artery & vein segments up to y=+66 mm; common/internal iliac bifurcation lies superior to native t2w_ax FOV."
+    },
+    "retzius_sparing_note": {
+      "candidate": true,
+      "reason": "Anterior detrusor apron & DVC are >18 mm clear of the right posterolateral PZ index lesion with minimal IPP (2.6 mm) \u2014 Retzius-sparing or Hood-sparing anterior approach is anatomically feasible, though right posterolateral capsular contact favors careful wider right posterior dissection regardless of approach."
+    },
+    "nerve_sparing_plan": {
+      "left": "intrafascial",
+      "right": "interfascial",
+      "anterior_dvc": "hood_sparing",
+      "rationale": "Asymmetric plan: left NVB 29.7 mm clear (full intrafascial Veil-of-Aphrodite sparing); right posterolateral PZ index tumor abuts capsule (0.00 mm, contact 20.3 mm, area 171 mm^2) and lies 3.95 mm from right NVB -> partial/interfascial vs extrafascial; anterior detrusor apron & DVC well clear."
     }
   },
   "margin_distances": [
