@@ -624,7 +624,8 @@
             "heatmap_channel": null,
             "consumable_cues": {},
             "retzius_sparing_contraindicated_if_anterior_risk": false
-          }
+          },
+          "reference_photo_note": "Reference photo (PMC10931727 Fig. 1B) is a 30\u00b0-down posterior bladder-neck view; live 3D camera models the 30\u00b0-up retrovesical perspective."
         },
         {
           "id": "posterior_plane_dvf",
@@ -726,7 +727,8 @@
             "heatmap_channel": null,
             "consumable_cues": {},
             "retzius_sparing_contraindicated_if_anterior_risk": false
-          }
+          },
+          "reference_photo_note": "Reference photo (PMC10931727 Fig. 1B) is a 30\u00b0-down posterior view; live 3D camera models the 30\u00b0-up antegrade DVF perspective."
         },
         {
           "id": "pedicles_and_nvb",
@@ -752,8 +754,8 @@
           "screen_orientation": {
             "top": "Anterior Prostate / Pubis (12 o'clock)",
             "bottom": "Posterior Capsule / DVF / Rectum (6 o'clock)",
-            "left": "Prostate Medial",
-            "right": "Pelvic Sidewall / Levator"
+            "left": "Left Pelvic Sidewall / Levator",
+            "right": "Prostate Medial"
           },
           "active_dissection_plane": "Intrafascial (prostatic fascia) vs Interfascial/Extrafascial (levator fascia)",
           "surgical_action": "Apply athermal Hem-o-lok clips on prostatic arterial and venous pedicles immediately medial to the cavernous nerves; peel NVB posterolaterally off the capsule along the grade-specific plane (green/amber/red). Recommend cold 4\u00b0C irrigation & athermal Hem-o-lok clips (PMC6071518 Step 5).",
@@ -1725,7 +1727,7 @@
             "right": "Posterior / Rectum"
           },
           "active_dissection_plane": "Side-specific nerve-sparing grading",
-          "surgical_action": "Review asymmetric oncologic risk: left side wide clearance (29.74 mm, green intrafascial Veil) vs right posterolateral midgland 7:30-9:00 o'clock tumor contacting capsule (0.00 mm, amber interfascial / partial release).",
+          "surgical_action": "Review asymmetric oncologic risk: left side wide clearance (29.74 mm, green intrafascial Veil) vs right posterolateral midgland 8:30\u20139:30 core \u00b7 7:30\u20139:00 outer arc \u00b7 9:00 dominant tumor contacting capsule (0.00 mm, amber interfascial / partial release).",
           "retraction_cue": "Compare left vs right NVB proximity vectors before draping.",
           "highlight_structures": [
             "index_lesion",
@@ -1785,7 +1787,7 @@
             "Right plane set to Interfascial / Partial (amber)",
             "Rectal clearance confirmed safe (13.76 mm)"
           ],
-          "case_specific_note": "RP-confirmed GS 3+4 (ISUP 2), PSA 6.4, PSAD 0.111, IPP 2.6 mm (Grade I), 5 BPH nodules (1.99 cc), 4 benign sub-cm ext. iliac nodes. Retzius-sparing: candidate=true.",
+          "case_specific_note": "RP-confirmed GS 3+4 (ISUP 2), PSA 6.4, PSAD 0.111, gland 57.44 cc (bbox 57.6\u00d740.8\u00d751.2 mm voxel / 58.3\u00d741.6\u00d751.6 mm capsule), IPP 2.6 mm (Grade I), 5 BPH nodules (1.99 cc voxel / 1.92 cc mesh), 4 benign sub-cm ext. iliac nodes. Retzius-sparing: candidate=true.",
           "step_mode_hints": {
             "endoscopic_mode_recommended": false,
             "lens_angle_badge": "PLANNING \u00b7 ASYMMETRIC NS",
@@ -1819,10 +1821,10 @@
           ],
           "camera_fov_deg": 34,
           "screen_orientation": {
-            "top": "Anterior / Pubis (12 o'clock)",
-            "bottom": "Posterior / Bladder Neck (6 o'clock)",
-            "left": "Patient Left (9 o'clock)",
-            "right": "Patient Right (3 o'clock)"
+            "top": "Anterior Prostate / Pubis (12 o'clock)",
+            "bottom": "Posterior Capsule / DVF / Rectum (6 o'clock)",
+            "left": "Left Pelvic Sidewall / Levator",
+            "right": "Prostate Medial"
           },
           "active_dissection_plane": "Left prostatic fascia (intrafascial / Veil)",
           "surgical_action": "With 29.74 mm distance to the right-sided tumor, develop the left intrafascial plane directly medial to prostatic_fascia_left, clipping left pedicles athermally to preserve the entire left cavernous nerve plexus.",
@@ -1932,13 +1934,13 @@
           ],
           "camera_fov_deg": 34,
           "screen_orientation": {
-            "top": "Anterior / Pubis (12 o'clock)",
-            "bottom": "Posterior / Bladder Neck (6 o'clock)",
-            "left": "Patient Left (9 o'clock)",
-            "right": "Patient Right (3 o'clock)"
+            "top": "Anterior Prostate / Pubis (12 o'clock)",
+            "bottom": "Posterior Capsule / DVF / Rectum (6 o'clock)",
+            "left": "Prostate Medial",
+            "right": "Right Pelvic Sidewall / Levator"
           },
           "active_dissection_plane": "Right levator fascia (interfascial / incremental wide)",
-          "surgical_action": "Step laterally outside the right capsule bulge (ece_risk_zone) along levator_fascia_right, leaving a cuff of lateral pelvic fascia over the 7:30-9:00 o'clock lesion; verify 3.95 mm buffer to right NVB and 13.76 mm to rectum.",
+          "surgical_action": "Step laterally outside the right capsule bulge (ece_risk_zone) along levator_fascia_right, leaving a cuff of lateral pelvic fascia over the 8:30\u20139:30 core (7:30\u20139:00 outer arc, 9:00 dominant) lesion; verify 3.95 mm buffer to right NVB and 13.76 mm to rectum.",
           "retraction_cue": "Tilt prostate leftward (+X); avoid aggressive traction directly over lesion bulge.",
           "highlight_structures": [
             "index_lesion",
@@ -2009,7 +2011,7 @@
             "Keep right Denonvilliers' layer intact posteriorly if indurated"
           ],
           "checklist": [
-            "Tissue cuff left intact over 7:30-9:00 o'clock bulge",
+            "Tissue cuff left intact over 8:30\u20139:30 core / 9:00 dominant bulge",
             "Intraoperative frozen section (if NeuroSAFE used) considered",
             "Right rectal wall untouched (13.76 mm margin)"
           ],
@@ -2263,8 +2265,8 @@
           "screen_orientation": {
             "top": "Superior / Base & IPP",
             "bottom": "Inferior / Apex",
-            "left": "Posterior / Rectum",
-            "right": "Anterior / Pubis"
+            "left": "Anterior / Pubis",
+            "right": "Posterior / Rectum"
           },
           "active_dissection_plane": "High-grade anterior risk + posterior safe zone",
           "surgical_action": "Contrast anterior high-risk GS 4+5 (red wide-excision envelope spanning capsule 0.0 mm, DVC 1.68 mm, bladder wall fold 0.75 mm) against wide posterior clearance (both NVBs 29.5-31.2 mm, rectum 44.9 mm).",
@@ -2340,7 +2342,7 @@
             "Bilateral full intrafascial NS viable posteriorly",
             "Median lobe IPP flagged before bladder neck step"
           ],
-          "case_specific_note": "Age 64, PSA 45.7 ng/mL, PSAD 0.44, MRBx GS 4+5 (ISUP 5), 103.6 cc gland, IPP 17.6 mm (Grade III), 6 traced BPH nodules (5.86 cc).",
+          "case_specific_note": "Age 64, PSA 45.7 ng/mL, PSAD 0.44, MRBx GS 4+5 (ISUP 5), 102.78 cc raw voxel / 103.57 cc hole-filled capsule, IPP 17.6 mm (Grade III), 6 traced BPH nodules (5.86 cc), NVB-R 29.49 mm (29.5 mm) / NVB-L 31.18 mm (31.2 mm).",
           "step_mode_hints": {
             "endoscopic_mode_recommended": false,
             "lens_angle_badge": "PLANNING \u00b7 HIGH-RISK ANT",
@@ -2536,7 +2538,7 @@
           },
           "show_distance_vectors": false,
           "intraoperative_dangers": [
-            "CRITICAL: Left ureteric orifice sits only 0.4 mm from the 12.05 cc median lobe (right: 5.9 mm) \u2014 direct injury risk if cutting blindly!",
+            "CRITICAL: Left ureteric orifice sits only 0.4 mm voxel / 0.54 mm mesh from the 12.05 cc median lobe (right: 5.9 mm voxel / 5.79 mm mesh) \u2014 direct injury risk if cutting blindly!",
             "Foley catheter deflected posteriorly/rightward by giant BPH \u2014 verify intravesical entry"
           ],
           "checklist": [
@@ -2590,7 +2592,7 @@
             "right": "Patient Right (3 o'clock)"
           },
           "active_dissection_plane": "Bilateral intrafascial Veil planes (safe posterior margin!)",
-          "surgical_action": "With 29.5-31.2 mm distance to both NVBs and 44.9 mm to rectum, safely perform full bilateral intrafascial nerve sparing along prostatic_fascia_left/right with athermal pedicle clips \u2014 balancing cancer control anteriorly with potency preservation posteriorly.",
+          "surgical_action": "With 29.5\u201331.2 mm (exact: 29.49 / 31.18 mm) distance to both NVBs and 44.9 mm to rectum, safely perform full bilateral intrafascial nerve sparing along prostatic_fascia_left/right with athermal pedicle clips \u2014 balancing cancer control anteriorly with potency preservation posteriorly.",
           "retraction_cue": "Lift giant 103.6 cc gland sharply anteriorly to expose deep compressed SV space.",
           "highlight_structures": [
             "nvb_left",
@@ -2668,7 +2670,8 @@
               "clip_hex": "#7C5CFF"
             },
             "retzius_sparing_contraindicated_if_anterior_risk": false
-          }
+          },
+          "reference_photo_note": "Reference photo (PMC6071518 Step 5) is a 30\u00b0-down lateral oblique view; live 3D camera shows the 30\u00b0-up posterior bilateral safe-zone view (AP-flipped)."
         },
         {
           "id": "c02_apex_reconstruct_eplnd",
@@ -2871,5 +2874,6 @@
       "hemolok_clip_purple": "#7C5CFF",
       "firefly_icg_green": "#38E05C"
     }
-  }
+  },
+  "v57_audit_fixes": "Applied P2, P3, P4, F1, F2, F3, F4 from qa/workflow_photo_audit.md (#91/#94)."
 }

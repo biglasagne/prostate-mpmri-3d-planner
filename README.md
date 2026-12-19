@@ -6,6 +6,11 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 
 > **Disclaimer**: Research and educational visualization prototype only — **not cleared for clinical diagnosis, surgical navigation, or treatment decisions**.
 
+
+## Real da Vinci® RARP Endoscopy vs. Patient-Specific 3D MRI Reconstruction
+
+![Real da Vinci RARP vs 3D MRI Reconstruction](posters/davinci_vs_3d_comparison.jpg)
+
 ## High-Resolution Cycles Showcase (`1920×1080`)
 
 | Case 01 — Right Posterolateral PZ (`RP GS 3+4`, `57.4 cc`) | Case 02 — Anterior TZ/AFMS & Large BPH (`GS 4+5`, `103.6 cc`) |
@@ -26,7 +31,7 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
 | **Nerve-Sparing & Approach** | **L: Intrafascial · R: Interfascial (partial) · Anterior: Hood-sparing** · *Retzius-sparing candidate* | **L/R: Intrafascial · Anterior/DVC: Wide en-bloc excision** · *Retzius-sparing contraindicated anteriorly* |
 | **Lymph Nodes / FOV** | **4 benign sub-cm (`<8 mm`) ext. iliac / obturator nodes** (`3 L / 1 R`); no lymphadenopathy | No enlarged pelvic lymphadenopathy within `192×192 mm` FOV |
 
-## V5.6 Intraoperative & Surgical-Planning Features
+## V5.7 Intraoperative & Surgical-Planning Features
 
 - **4 Video-Calibrated RARP Workflows (`26` Steps)** calibrated directly against CC-BY 4.0 da Vinci console video/photos (`PMC6071518`, `PMC10954873`, `PMC10958886`, `PMC10931727`, `PMC11628903`, `PMC10776665`):
   1. `Standard Anterior Transperitoneal RARP` (10 steps, incl. post-resection Step 10 Rocco + Van Velthoven VUA!)
@@ -35,7 +40,7 @@ Interactive 3D anatomical surgical-planning viewer and intraoperative RARP workf
   4. `Case 02 — Large Median Lobe & Anterior GS 4+5` (5 steps)
 - **`Scope` Robotic Console Mode**: Camera-mounted warm headlight, dark-corner endoscopic vignette, `30°-DOWN / 30°-UP` lens pill, `TREND 28°` pitch badge, and exact `12/6/9/3 o'clock` console orientation compass.
 - **`Firefly ICG` Fluorescence Mode**: Neon-green `#38E05C` perfusion/vascular/ureteral highlight over desaturated dark monochrome background.
-- **Side-by-Side Real da Vinci Reference Cards**: 10 tightly cropped, strictly **CC-BY 4.0** intraoperative photographs matched to each workflow step with clickable lightbox and full DOI attribution.
+- **Side-by-Side Real da Vinci Reference Cards**: 10 tightly cropped (`White | ICG` dual toggle on Firefly ePLND steps!), strictly **CC-BY 4.0** intraoperative photographs matched to each workflow step with clickable lightbox and full DOI attribution.
 - **Live Capsule Margin Heatmap**: Nearest-vertex distance coloring onto `prostatic_capsule` (`Tumor`, `NVB-L`, `NVB-R`, `DVC` channels; `0–1` red / `1–3` orange / `3–5` yellow / `5–12+` teal mm).
 - **Live Surgical Margin Probe**: `1.16 mm` glowing pinpoint reticle reporting instant mm distance to Tumor, NVB-L/R, DVC, Rectum, Bladder Neck, and UO-L/R.
 - **Fellowship Deep Plan & Sparkline**: Tri-Level Incremental NS Plan (`Base / Midgland / Apex`), True 3D vs Ellipsoid Volumetry, PI-RADS v2.1 Sector Clock-Face SVG, and clickable **Apex→Base Safety Profile** sparkline (scrubs 2D/3D MRI directly to `Y`!).
